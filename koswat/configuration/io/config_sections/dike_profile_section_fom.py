@@ -82,7 +82,6 @@ class DikeProfileSectionFom(ConfigSectionFomProtocol, KoswatInputProfileBase):
             input_dict.get("grondaankoop_buitendijks", None)
         )
         _section.factor_settlement = _get_float(input_dict.get("factorzetting", None))
-        _section.pleistocene = _get_float(input_dict.get("pleistoceen", None))
         _section.thickness_cover_layer = _get_float(
             input_dict.get("dikte_deklaag", None)
         )

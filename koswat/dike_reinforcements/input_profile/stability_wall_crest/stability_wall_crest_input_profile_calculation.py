@@ -73,7 +73,8 @@ class StabilityWallCrestInputProfileCalculation(
         new_crest_height: float,
     ) -> float:
         if stab_wall:
-            _length_stability = (new_crest_height - 0.5) - (old_data.pleistocene - 1)
+            _dike_height = (new_crest_height - 0.5) - old_data.polderside_ground_level
+            _length_stability = (_dike_height + old_data.thickness_cover_layer) * 3
             if seepage_length == 0:
                 # Length of wall is not determined by piping.
                 _length_piping = 0.0
