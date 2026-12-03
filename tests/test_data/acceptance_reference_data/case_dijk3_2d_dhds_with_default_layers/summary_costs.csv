@@ -1,7 +1,7 @@
 Profile type;Grondmaatregel binnendijks;Grondmaatregel buitendijks;Verticale piping oplossing;Kwelscherm;Stabiliteitswand teen;Stabiliteitswand kruin;Kistdam
 Strategy reinforcement order;-1;-1;-1;-1;-1;-1;-1
-Cost per km (Euro/km);1877248.7;1877248.7;2568468.7;4607248.7;1592778.0;5233385.0;9187155.01
-Cost per km incl surtax (Euro/km);4496101.99;4496101.99;6322172.97;8350861.99;4557776.37;15159223.95;29882149.06
+Cost per km (Euro/km);1877248.7;2072248.7;2568468.7;4607248.7;1592778.0;5233385.0;9187155.01
+Cost per km incl surtax (Euro/km);4496101.99;4771441.99;6322172.97;8350861.99;4557776.37;15159223.95;29882149.06
 New grass volume (quantity):;5.78;5.78;8.78;5.78;0.03;0.03;0.03
 New grass volume (cost):;71.93;71.93;109.25;71.93;0.37;0.37;0.43
 New grass volume (cost incl surtax):;180.48;180.48;274.12;180.48;1.04;1.04;1.18
@@ -33,11 +33,11 @@ New ground level surface (quantity):;19.5;19.5;29.5;19.5;0.0;0.0;0.0
 New ground level surface (cost):;4.88;4.88;7.38;4.88;0.0;0.0;0.0
 New ground level surface (cost incl surtax):;12.23;12.23;18.5;12.23;0.0;0.0;0.0
 Land purchase surface polderside (quantity):;19.5;19.5;29.5;19.5;0.0;0.0;0.0
-Land purchase surface polderside (cost):;195.0;195.0;295.0;2925.0;0.0;0.0;0.0
-Land purchase surface polderside (cost incl surtax):;275.34;275.34;416.54;4130.1;0.0;0.0;0.0
+Land purchase surface polderside (cost):;195.0;390.0;295.0;2925.0;0.0;0.0;0.0
+Land purchase surface polderside (cost incl surtax):;275.34;550.68;416.54;4130.1;0.0;0.0;0.0
 Land purchase surface waterside (quantity):;0.0;0.0;0.0;0.0;0.0;0.0;0.0
-Land purchase surface waterside (cost):;nan;nan;nan;nan;nan;nan;nan
-Land purchase surface waterside (cost incl surtax):;nan;nan;nan;nan;nan;nan;nan
+Land purchase surface waterside (cost):;0.0;0.0;0.0;0.0;0.0;0.0;0.0
+Land purchase surface waterside (cost incl surtax):;0.0;0.0;0.0;0.0;0.0;0.0;0.0
 Construction length (quantity):;0.0;0.0;0.0;0.0;5;12.5;12.5
 Construction length (cost):;0;0;500.0;0;997.27;4637.88;8435.17
 Construction length (cost incl surtax):;0;0;1456.0;0.0;2904.06;13505.51;27793.9

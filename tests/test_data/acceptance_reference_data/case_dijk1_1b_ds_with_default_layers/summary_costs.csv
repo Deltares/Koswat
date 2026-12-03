@@ -1,7 +1,7 @@
 Profile type;Grondmaatregel binnendijks;Grondmaatregel buitendijks;Verticale piping oplossing;Kwelscherm;Stabiliteitswand teen;Stabiliteitswand kruin;Kistdam
 Strategy reinforcement order;-1;-1;-1;-1;-1;-1;-1
-Cost per km (Euro/km);513426.24;513426.24;1204646.24;1353426.24;1484903.0;4264279.0;7754391.0
-Cost per km incl surtax (Euro/km);1222366.44;1222366.44;3048437.42;2408446.44;4324037.54;12417580.45;25550718.35
+Cost per km (Euro/km);513426.24;573426.24;1204646.24;1353426.24;1484903.0;4264279.0;7754391.0
+Cost per km incl surtax (Euro/km);1222366.44;1307086.44;3048437.42;2408446.44;4324037.54;12417580.45;25550718.35
 New grass volume (quantity):;1.75;1.75;4.76;1.75;0.0;0.0;0.0
 New grass volume (cost):;21.83;21.83;59.15;21.83;0.0;0.0;0.0
 New grass volume (cost incl surtax):;54.78;54.78;148.41;54.78;0.0;0.0;0.0
@@ -33,11 +33,11 @@ New ground level surface (quantity):;6.0;6.0;16.0;6.0;0.0;0.0;0.0
 New ground level surface (cost):;1.5;1.5;4.0;1.5;0.0;0.0;0.0
 New ground level surface (cost incl surtax):;3.76;3.76;10.04;3.76;0.0;0.0;0.0
 Land purchase surface polderside (quantity):;6.0;6.0;16.0;6.0;0.0;0.0;0.0
-Land purchase surface polderside (cost):;60.0;60.0;160.0;900.0;0.0;0.0;0.0
-Land purchase surface polderside (cost incl surtax):;84.72;84.72;225.92;1270.8;0.0;0.0;0.0
+Land purchase surface polderside (cost):;60.0;120.0;160.0;900.0;0.0;0.0;0.0
+Land purchase surface polderside (cost incl surtax):;84.72;169.44;225.92;1270.8;0.0;0.0;0.0
 Land purchase surface waterside (quantity):;0.0;0.0;0.0;0.0;0.0;0.0;0.0
-Land purchase surface waterside (cost):;nan;nan;nan;nan;nan;nan;nan
-Land purchase surface waterside (cost incl surtax):;nan;nan;nan;nan;nan;nan;nan
+Land purchase surface waterside (cost):;0.0;0.0;0.0;0.0;0.0;0.0;0.0
+Land purchase surface waterside (cost incl surtax):;0.0;0.0;0.0;0.0;0.0;0.0;0.0
 Construction length (quantity):;0.0;0.0;0.0;0.0;7;11.5;11.5
 Construction length (cost):;0;0;500.0;0;1484.9;4264.28;7754.39
 Construction length (cost incl surtax):;0;0;1456.0;0.0;4324.04;12417.58;25550.72
