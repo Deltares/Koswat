@@ -166,12 +166,12 @@ class SurroundingsWrapperCollectionImporter(BuilderProtocol):
             ),
             None,
         )
-        if _existing_fom:
-            if not infrastructure_type.is_polderside:
-                _existing_fom.merge(_csv_fom)
-                return _existing_fom
-            _csv_fom.merge(_existing_fom)
 
+        if _existing_fom:
+            _existing_fom.merge(_csv_fom)
+            return _existing_fom
+
+        _csv_fom.set_infrastructure(infrastructure_type.is_polderside)
         return _csv_fom
 
     def _csv_dir_to_fom(self, csv_dir: Path, obstacle_types: dict[str, float]) -> tuple[
