@@ -69,6 +69,16 @@ class PointInfrastructureSurroundings(PointSurroundingsProtocol):
         self.polderside_surroundings = self.imported_surroundings
         self.waterside_surroundings = other.imported_surroundings
 
+    @property
+    def has_surroundings(self) -> bool:
+        """
+        Indicate whether any surroundings are present after merging polderside and waterside surroundings.
+
+        Returns:
+            bool: True if any surroundings exist.
+        """
+        return bool(self.polderside_surroundings) or bool(self.waterside_surroundings)
+
     def _get_infrastructure_length(
         self,
         taken_keys: list[float],

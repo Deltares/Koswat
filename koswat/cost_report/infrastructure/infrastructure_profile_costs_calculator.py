@@ -74,8 +74,7 @@ class InfrastructureProfileCostsCalculator:
                 _location,
             )
             for _location in self.infrastructure.points
-            if any(_location.polderside_surroundings.items())
-                or any(_location.waterside_surroundings.items())
+            if _location.has_surroundings
         ]
 
     def _calculate_at_location(
