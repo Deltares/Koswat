@@ -71,13 +71,16 @@ class StabilityWallCrestInputProfileCalculation(
         new_crest_height: float,
     ) -> float:
         if stab_wall:
-            _length_stability = (new_crest_height - 0.5) - (old_data.pleistocene - 1)
+            _dike_height = (new_crest_height - 0.5) - old_data.polderside_ground_level
+            _length_stability = (_dike_height + old_data.thickness_cover_layer) * 3
             if seepage_length == 0:
                 # Length of wall is not determined by piping.
                 _length_piping = 0.0
             else:
                 _length_piping = (
-                    (seepage_length / 6) + (new_crest_height - 0.5) - old_data.aquifer
+                    (seepage_length / 6) 
+                    + old_data.thickness_cover_layer
+                    + (new_crest_height - 0.5) - old_data.polderside_ground_level 
                 )
         else:
             _length_stability = 0
@@ -88,7 +91,7 @@ class StabilityWallCrestInputProfileCalculation(
                 # Length of wall zoals bij kwelscherm
                 _length_piping = (
                     (seepage_length / 6)
-                    + (old_data.polderside_ground_level - old_data.aquifer)
+                    + old_data.thickness_cover_layer
                     + 1  # 1 m in bestaande dijklichaam
                 )
 
@@ -152,10 +155,8 @@ class StabilityWallCrestInputProfileCalculation(
             * _reinforced_data.polderside_slope
             + _reinforced_data.polderside_berm_width
         )
-        _seepage_length = max(
-            _polderside_berm_calculator.dikebase_piping_new - _dikebase_piping_realized,
-            0,
-        )
+        _dikebase_piping_needed = (_polderside_berm_calculator.dikebase_piping_old + self.scenario.d_p)
+        _seepage_length = max(_dikebase_piping_needed - _dikebase_piping_realized, 0)
         _stab_wall = isinstance(_polderside_berm_calculator, NoBermCalculator)
         _reinforced_data.construction_length = self._calculate_length_stability_wall(
             self.base_profile.input_data,
