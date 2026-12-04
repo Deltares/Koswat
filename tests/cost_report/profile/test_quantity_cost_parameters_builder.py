@@ -219,6 +219,7 @@ class TestQuantityCostParametersBuilder:
             output_name: str = "Mocked reinforcement"
             input_data: MockedReinforcementInput
             new_ground_waterside: float = 42.0
+            new_ground_polderside: float = 24.0
             new_ground_level_surface: float = 42.0
 
         _reinforcement = MockedReinforcement()
