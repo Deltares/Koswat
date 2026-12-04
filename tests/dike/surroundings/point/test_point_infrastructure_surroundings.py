@@ -31,11 +31,8 @@ class TestPointInfrastructureSurroundings:
         _other = obstacle_type()
         _other.traject_order = _traject_order
 
-        # When
-        result: bool = _this == _other
-
-        # Then
-        assert result
+        # When/Then
+        assert _this == _other
 
     def test_when_merge_given_valid_input_then_merges_correctly(self):
         # 1. Define test data.
