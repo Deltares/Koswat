@@ -108,6 +108,8 @@ class TestClusterCollectionShpFom:
                 "lengte",
                 "bs_pld_oud",
                 "bs_pld_nw",
+                "bs_wtr_oud",
+                "bs_wtr_nw",
                 "geometry",
             ]
             assert len(gdf_result.values) == len(_clusters_reference_data)
@@ -122,7 +124,9 @@ class TestClusterCollectionShpFom:
                 assert _cluster_value[2] == len(_ref_data.locations)
                 assert _cluster_value[3] == _ref_data.old_polderside_width
                 assert _cluster_value[4] == _ref_data.new_polderside_width
-                assert _cluster_value[5] == geometry_lambda(_ref_data)
+                assert _cluster_value[5] == _ref_data.old_waterside_width
+                assert _cluster_value[6] == _ref_data.new_waterside_width
+                assert _cluster_value[7] == geometry_lambda(_ref_data)
 
         check_gdf(
             _gdf_collection.base_layer,

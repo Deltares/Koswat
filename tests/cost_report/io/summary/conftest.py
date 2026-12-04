@@ -235,7 +235,8 @@ def _get_cluster_shp_fom_factory() -> Iterable[
         class MockedBaseProfile(KoswatProfileProtocol):
             profile_width: float = 0.42
             points = [(0, 0), (0.42, 0)]
-            polderside_width: float = 0.21
+            polderside_width: float = 0.25
+            waterside_width: float = 0.17
 
         class MockedReinforcedProfile(ReinforcementProfileProtocol):
             input_data: ReinforcementInputProfileProtocol = SoilInputProfile(
@@ -244,7 +245,8 @@ def _get_cluster_shp_fom_factory() -> Iterable[
             output_name: str = _tr.output_name
             old_profile: KoswatProfileProtocol = MockedBaseProfile()
             profile_width: float = new_width
-            polderside_width: float = new_width / 2
+            polderside_width: float = 0.6 * new_width
+            waterside_width: float = 0.4 * new_width
 
         _reinforced_profile = MockedReinforcedProfile()
         return ClusterShpFom(
