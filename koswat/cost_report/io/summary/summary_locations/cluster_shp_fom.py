@@ -22,7 +22,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 from dataclasses import dataclass
 from typing import Optional
 
-from shapely import LineString, Point
+from shapely import LineString, Point, Polygon
 
 from koswat.dike_reinforcements.reinforcement_profile.reinforcement_profile_protocol import (
     ReinforcementProfileProtocol,
@@ -94,33 +94,36 @@ class ClusterShpFom:
         """
         return LineString(_l for _l in self.points_with_neighbour_extent)
 
-    def get_buffered_geometry(self, width: float) -> LineString:
-        """
-        The `base_geometry` with an applied buffer (`width`) that
-        represents the polderside's width.
+    def _get_buffered_geometry(self, polderside: float, waterside: float) -> Polygon:
+        _polderside_buffer = self.base_geometry.buffer(
+            -polderside, cap_style=2, single_sided=True
+        )
+        _waterside_buffer = self.base_geometry.buffer(
+            waterside, cap_style=2, single_sided=True
+        )
+        return _polderside_buffer.union(_waterside_buffer)
 
-        Args:
-            width (float): Profile's polderside width.
+    def get_buffered_old_geometry(self) -> Polygon:
+        """
+        The `base_geometry` with an applied buffer for the old polderside and waterside widths.
 
         Returns:
-            LineString: Resulting `base_geometry` with a buffer.
+            Polygon: Resulting `base_geometry` with a buffer.
         """
-        return self.base_geometry.buffer(-width, cap_style=2, single_sided=True)
+        return self._get_buffered_geometry(
+            self.old_polderside_width, self.old_waterside_width
+        )
 
-    def get_waterside_buffered_geometry(self, width: float) -> LineString:
+    def get_buffered_new_geometry(self) -> Polygon:
         """
-        The `base_geometry` with an applied buffer (`width`) that
-        represents the waterside's width. The waterside is the opposite
-        side of the polderside, therefore the buffer is applied with the
-        opposite sign.
-
-        Args:
-            width (float): Profile's waterside width.
+        The `base_geometry` with an applied buffer for the new polderside and waterside widths.
 
         Returns:
-            LineString: Resulting `base_geometry` with a buffer.
+            Polygon: Resulting `base_geometry` with a buffer.
         """
-        return self.base_geometry.buffer(width, cap_style=2, single_sided=True)
+        return self._get_buffered_geometry(
+            self.new_polderside_width, self.new_waterside_width
+        )
 
     @staticmethod
     def add_neighbour_extent(
