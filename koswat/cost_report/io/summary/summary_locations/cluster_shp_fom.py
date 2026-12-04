@@ -97,30 +97,15 @@ class ClusterShpFom:
     def get_buffered_geometry(self, width: float) -> LineString:
         """
         The `base_geometry` with an applied buffer (`width`) that
-        represents the polderside's width.
+        represents the polderside's (>0) or waterside's (<0) width.
 
         Args:
-            width (float): Profile's polderside width.
+            width (float): Profile width.
 
         Returns:
             LineString: Resulting `base_geometry` with a buffer.
         """
         return self.base_geometry.buffer(-width, cap_style=2, single_sided=True)
-
-    def get_waterside_buffered_geometry(self, width: float) -> LineString:
-        """
-        The `base_geometry` with an applied buffer (`width`) that
-        represents the waterside's width. The waterside is the opposite
-        side of the polderside, therefore the buffer is applied with the
-        opposite sign.
-
-        Args:
-            width (float): Profile's waterside width.
-
-        Returns:
-            LineString: Resulting `base_geometry` with a buffer.
-        """
-        return self.base_geometry.buffer(width, cap_style=2, single_sided=True)
 
     @staticmethod
     def add_neighbour_extent(
