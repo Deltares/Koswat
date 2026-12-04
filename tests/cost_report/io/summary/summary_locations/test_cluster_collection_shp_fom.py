@@ -1,5 +1,5 @@
+from collections.abc import Callable, Iterator
 from copy import deepcopy
-from typing import Callable, Iterator
 
 import pytest
 from geopandas import GeoDataFrame
@@ -134,9 +134,9 @@ class TestClusterCollectionShpFom:
         )
         check_gdf(
             _gdf_collection.initial_state,
-            lambda c_fom: c_fom.get_buffered_geometry(c_fom.old_polderside_width),
+            lambda c_fom: c_fom.get_buffered_old_geometry(),
         )
         check_gdf(
             _gdf_collection.new_state,
-            lambda c_fom: c_fom.get_buffered_geometry(c_fom.new_polderside_width),
+            lambda c_fom: c_fom.get_buffered_new_geometry(),
         )

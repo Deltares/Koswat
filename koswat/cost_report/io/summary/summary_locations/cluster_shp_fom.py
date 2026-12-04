@@ -94,18 +94,31 @@ class ClusterShpFom:
         """
         return LineString(_l for _l in self.points_with_neighbour_extent)
 
-    def get_buffered_geometry(self, width: float) -> LineString:
-        """
-        The `base_geometry` with an applied buffer (`width`) that
-        represents the polderside's (>0) or waterside's (<0) width.
+    def _get_buffered_geometry(self, polderside: float, waterside: float) -> LineString:
+        g = self.base_geometry.buffer(-polderside, cap_style=2, single_sided=True)
+        return g.buffer(waterside, cap_style=2, single_sided=True)
 
-        Args:
-            width (float): Profile width.
+    def get_buffered_old_geometry(self) -> LineString:
+        """
+        The `base_geometry` with an applied buffer for the old polderside and waterside widths.
 
         Returns:
             LineString: Resulting `base_geometry` with a buffer.
         """
-        return self.base_geometry.buffer(-width, cap_style=2, single_sided=True)
+        return self._get_buffered_geometry(
+            self.old_polderside_width, self.old_waterside_width
+        )
+
+    def get_buffered_new_geometry(self) -> LineString:
+        """
+        The `base_geometry` with an applied buffer for the new polderside and waterside widths.
+
+        Returns:
+            LineString: Resulting `base_geometry` with a buffer.
+        """
+        return self._get_buffered_geometry(
+            self.new_polderside_width, self.new_waterside_width
+        )
 
     @staticmethod
     def add_neighbour_extent(
