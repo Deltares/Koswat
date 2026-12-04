@@ -1,7 +1,7 @@
 Profile type;Grondmaatregel binnendijks;Grondmaatregel buitendijks;Verticale piping oplossing;Kwelscherm;Stabiliteitswand teen;Stabiliteitswand kruin;Kistdam
 Strategy reinforcement order;-1;-1;-1;-1;-1;-1;-1
-Cost per km (Euro/km);1085291.74;1266245.28;1252641.9;2018449.1;1857210.96;4858516.04;8807478.3
-Cost per km incl surtax (Euro/km);2470686.97;3255323.95;3195186.52;4855978.74;5357936.74;14097737.13;28686728.81
+Cost per km (Euro/km);1085291.74;1496845.28;1252641.9;2018449.1;1857210.96;4858516.04;8807478.3
+Cost per km incl surtax (Euro/km);2470686.97;3634660.95;3195186.52;4855978.74;5357936.74;14097737.13;28686728.81
 New grass volume (quantity):;6.9;6.92;4.08;1.08;0.02;0.02;0.02
 New grass volume (cost):;85.84;86.05;50.76;13.44;0.31;0.31;0.31
 New grass volume (cost incl surtax):;215.36;238.97;127.34;33.71;0.85;0.85;0.85
@@ -32,12 +32,12 @@ New core layer surface (cost incl surtax):;66.81;101.43;37.6;37.6;36.63;36.63;64
 New ground level surface (quantity):;23.0;23.06;13.6;3.6;0.0;0.0;0.0
 New ground level surface (cost):;5.75;5.76;3.4;0.9;0.0;0.0;0.0
 New ground level surface (cost incl surtax):;14.43;16.01;8.53;2.26;0.0;0.0;0.0
-Land purchase surface polderside (quantity):;23.0;23.06;13.6;3.6;0.0;0.0;0.0
-Land purchase surface polderside (cost):;230.0;230.6;136.0;540.0;0.0;0.0;0.0
-Land purchase surface polderside (cost incl surtax):;324.76;379.34;192.03;762.48;0.0;0.0;0.0
+Land purchase surface polderside (quantity):;23.0;3.61;13.6;3.6;0.0;0.0;0.0
+Land purchase surface polderside (cost):;230.0;72.12;136.0;540.0;0.0;0.0;0.0
+Land purchase surface polderside (cost incl surtax):;324.76;118.64;192.03;762.48;0.0;0.0;0.0
 Land purchase surface waterside (quantity):;-0.0;19.45;-0.0;-0.0;-0.0;-0.0;0.0
-Land purchase surface waterside (cost):;nan;nan;nan;nan;nan;nan;nan
-Land purchase surface waterside (cost incl surtax):;nan;nan;nan;nan;nan;nan;nan
+Land purchase surface waterside (cost):;-0.0;389.08;-0.0;-0.0;-0.0;-0.0;0.0
+Land purchase surface waterside (cost incl surtax):;-0.0;640.04;-0.0;-0.0;-0.0;-0.0;0.0
 Construction length (quantity):;0.0;0.0;0.0;6.2;7;12.1;12.1
 Construction length (cost):;0;0;500.0;953.03;1484.9;4486.21;8162.86
 Construction length (cost incl surtax):;0;0;1456.0;2775.22;4324.04;13063.84;26896.62
