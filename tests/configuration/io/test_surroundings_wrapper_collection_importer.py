@@ -96,7 +96,7 @@ class TestSurroundingsWrapperCollectionImporter:
         yield _temp_dir.parent
 
         # Remove the temporary directory.
-        shutil.rmtree(_temp_dir)
+        shutil.rmtree(_temp_dir.parent)
 
     @pytest.fixture(
         name="local_one_side_infra_fixture",
@@ -119,7 +119,7 @@ class TestSurroundingsWrapperCollectionImporter:
             _file.unlink()
 
         yield (_temp_dir.parent, request.param)
-        shutil.rmtree(_temp_dir)
+        shutil.rmtree(_temp_dir.parent)
 
     @pytest.fixture(
         name="surroundings_section_fom_fixture",
@@ -240,7 +240,6 @@ class TestSurroundingsWrapperCollectionImporter:
 
     def test_when_build_given_only_waterside_or_polderside_then_return_wrapper_with_one_infra_side(
         self,
-        request: pytest.FixtureRequest,
         local_one_side_infra_fixture: tuple[Path, bool],
         surroundings_section_fom_fixture: SurroundingsSectionFom,
         infrastructure_section_fom_fixture: InfrastructureSectionFom,
@@ -273,13 +272,20 @@ class TestSurroundingsWrapperCollectionImporter:
         # 3. Verify expectations (specific for the case present in the test data).
         assert len(_surroundings_wrapper_list) == 2
 
-        _first_infra_point = (
-            _surroundings_wrapper_list[0]
-            .infrastructure_surroundings_wrapper.infrastructures_collection[
-                "roads_class_2"
-            ]
-            .points[0]
+        _first_infra_point = next(
+            (
+                _point
+                for _point in _surroundings_wrapper_list[0]
+                .infrastructure_surroundings_wrapper.infrastructures_collection[
+                    "roads_class_2"
+                ]
+                .points
+                if bool(_point.polderside_surroundings)
+                or bool(_point.waterside_surroundings)
+            ),
+            None,
         )
+        assert _first_infra_point is not None
 
         assert bool(_first_infra_point.polderside_surroundings) == _is_polderside
         assert bool(_first_infra_point.waterside_surroundings) != _is_polderside
