@@ -100,7 +100,7 @@ class QuantityCostParametersBuilder(BuilderProtocol):
         )
         _calculator.new_ground_level_surface_polderside = (
             self.reinforced_profile.new_ground_polderside
-        )       
+        )
         _calculator.construction_length = (
             self.reinforced_profile.input_data.construction_length
         )
