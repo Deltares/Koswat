@@ -155,10 +155,8 @@ class StabilityWallCrestInputProfileCalculation(
             * _reinforced_data.polderside_slope
             + _reinforced_data.polderside_berm_width
         )
-        _seepage_length = max(
-            _polderside_berm_calculator.dikebase_piping_new - _dikebase_piping_realized,
-            0,
-        )
+        _dikebase_piping_needed = (_polderside_berm_calculator.dikebase_piping_old + self.scenario.d_p)
+        _seepage_length = max(_dikebase_piping_needed - _dikebase_piping_realized, 0)
         _stab_wall = isinstance(_polderside_berm_calculator, NoBermCalculator)
         _reinforced_data.construction_length = self._calculate_length_stability_wall(
             self.base_profile.input_data,
