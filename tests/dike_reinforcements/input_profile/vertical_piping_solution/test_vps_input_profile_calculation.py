@@ -74,5 +74,4 @@ class TestVPSInputProfileCalculation:
         assert _result.ground_price_builtup == 150
         assert _result.ground_price_unbuilt == 10
         assert _result.factor_settlement == 1.2
-        assert _result.pleistocene == -6.7
-        assert _result.aquifer == -2.3
+        assert _result.thickness_cover_layer == 2.0

@@ -41,7 +41,7 @@ class TestPipingWallInputProfileCalculation:
         "seepage_length, expected",
         [
             pytest.param(0.0, 0.0, id="seepage_lenght=0.0"),
-            pytest.param(30.0, 9.0, id="seepage_length=30.0"),
+            pytest.param(30.0, 8.0, id="seepage_length=30.0"),
         ],
     )
     def test__calculate_length_piping_wall(
@@ -50,7 +50,7 @@ class TestPipingWallInputProfileCalculation:
         @dataclass
         class MockProfile(KoswatInputProfileProtocol):
             polderside_ground_level: float
-            aquifer: float
+            thickness_cover_layer: float
 
         @dataclass
         class MockSettings(KoswatPipingWallSettings):
@@ -61,7 +61,7 @@ class TestPipingWallInputProfileCalculation:
         _calculator = PipingWallInputProfileCalculation()
         _profile_data = MockProfile(
             polderside_ground_level=1,
-            aquifer=-2,
+            thickness_cover_layer=2.0,
         )
         _piping_wall_settings = MockSettings(
             min_length_piping_wall=0,
@@ -148,5 +148,4 @@ class TestPipingWallInputProfileCalculation:
         assert _result.ground_price_builtup == 150
         assert _result.ground_price_unbuilt == 10
         assert _result.factor_settlement == 1.2
-        assert _result.pleistocene == -6.7
-        assert _result.aquifer == -2.3
+        assert _result.thickness_cover_layer == 2.0

@@ -21,8 +21,7 @@ class InputProfileCases(CasesProtocol):
         ground_price_unbuilt=10,
         ground_price_waterside=20,
         factor_settlement=1.2,
-        pleistocene=-5,
-        aquifer=-2,
+        thickness_cover_layer=2,
     )
 
     profile_case_2 = KoswatInputProfileBase(
@@ -41,8 +40,7 @@ class InputProfileCases(CasesProtocol):
         ground_price_unbuilt=10,
         ground_price_waterside=20,
         factor_settlement=1.2,
-        pleistocene=-5,
-        aquifer=-2,
+        thickness_cover_layer=2,
     )
 
     infra = KoswatInputProfileBase(
@@ -61,8 +59,7 @@ class InputProfileCases(CasesProtocol):
         ground_price_unbuilt=10,
         ground_price_waterside=20,
         factor_settlement=1.2,
-        pleistocene=-5,
-        aquifer=-2,
+        thickness_cover_layer=2,
     )
 
     cases = [pytest.param(default, id="Default Input Profile")]
@@ -86,8 +83,7 @@ class AcceptanceTestInputProfileCases(CasesProtocol):
         ground_price_unbuilt=10,
         ground_price_waterside=20,
         factor_settlement=1.2,
-        pleistocene=-5,
-        aquifer=-2,
+        thickness_cover_layer=2,
     )
 
     # Waterside ground level lower than polderside ground level, no berms
@@ -107,8 +103,7 @@ class AcceptanceTestInputProfileCases(CasesProtocol):
         ground_price_unbuilt=10,
         ground_price_waterside=20,
         factor_settlement=1.2,
-        pleistocene=-5,
-        aquifer=-2,
+        thickness_cover_layer=2,
     )
 
     # Waterside ground level higher than polderside ground level, no berms
@@ -128,8 +123,7 @@ class AcceptanceTestInputProfileCases(CasesProtocol):
         ground_price_unbuilt=10,
         ground_price_waterside=20,
         factor_settlement=1.2,
-        pleistocene=-5,
-        aquifer=-2,
+        thickness_cover_layer=2,
     )
 
     # Waterside ground level higher than polderside, waterside and polderside berm
@@ -149,8 +143,7 @@ class AcceptanceTestInputProfileCases(CasesProtocol):
         ground_price_unbuilt=13.87,
         ground_price_waterside=20,
         factor_settlement=1.2,
-        pleistocene=3.17,
-        aquifer=6.06,
+        thickness_cover_layer=2,
     )
 
     # Waterside ground level higher than polderside, polderside berm
@@ -170,6 +163,5 @@ class AcceptanceTestInputProfileCases(CasesProtocol):
         ground_price_unbuilt=13.87,
         ground_price_waterside=20,
         factor_settlement=1.2,
-        pleistocene=3.53,
-        aquifer=6.42,
+        thickness_cover_layer=2,
     )
