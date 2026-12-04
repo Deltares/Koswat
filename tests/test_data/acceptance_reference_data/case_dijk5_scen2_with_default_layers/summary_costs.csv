@@ -1,7 +1,7 @@
 Profile type;Grondmaatregel binnendijks;Grondmaatregel buitendijks;Verticale piping oplossing;Kwelscherm;Stabiliteitswand teen;Stabiliteitswand kruin;Kistdam
 Strategy reinforcement order;-1;-1;-1;-1;-1;-1;-1
-Cost per km (Euro/km);2402256.84;2848799.15;1640843.18;6620838.29;1617997.0;3963955.48;9598334.43
-Cost per km incl surtax (Euro/km);5265939.07;7124930.23;3965737.58;12415765.32;4623749.97;11455181.06;31341374.9
+Cost per km (Euro/km);2402479.97;3155745.42;1641066.31;6609822.56;1606981.27;3952939.75;9598334.43
+Cost per km incl surtax (Euro/km);5266254.14;7629856.84;3966052.64;12400211.1;4605629.09;11437060.18;31341374.9
 New grass volume (quantity):;14.81;15.02;6.76;3.95;0;0;0.04
 New grass volume (cost):;184.3;186.86;84.06;49.17;0.0;0.0;0.45
 New grass volume (cost incl surtax):;462.4;518.91;210.89;123.36;0.0;0.0;1.24
@@ -32,12 +32,12 @@ New core layer surface (cost incl surtax):;110.65;138.16;55.16;69.3;31.29;31.29;
 New ground level surface (quantity):;50.04;50.07;23.18;13.18;0.04;0.04;0.0
 New ground level surface (cost):;12.51;12.52;5.79;3.29;0.01;0.01;0.0
 New ground level surface (cost incl surtax):;31.39;34.76;14.54;8.26;0.03;0.03;0.0
-Land purchase surface polderside (quantity):;50.04;50.07;23.18;13.18;0.04;0.04;0.0
-Land purchase surface polderside (cost):;694.0;694.51;321.46;4251.1;11.74;11.74;0.0
-Land purchase surface polderside (cost incl surtax):;979.93;1142.47;453.9;6002.56;19.32;19.32;0.0
+Land purchase surface polderside (quantity):;50.0;13.14;23.14;13.14;-0.0;-0.0;-0.0
+Land purchase surface polderside (cost):;693.5;262.8;320.95;4239.36;-0.0;-0.0;-0.0
+Land purchase surface polderside (cost incl surtax):;979.22;432.31;453.18;5985.97;-0.0;-0.0;-0.0
 Land purchase surface waterside (quantity):;0.04;36.93;0.04;0.04;0.04;0.04;0.0
-Land purchase surface waterside (cost):;nan;nan;nan;nan;nan;nan;nan
-Land purchase surface waterside (cost incl surtax):;nan;nan;nan;nan;nan;nan;nan
+Land purchase surface waterside (cost):;0.73;738.66;0.73;0.73;0.73;0.73;0.0
+Land purchase surface waterside (cost incl surtax):;1.03;1215.09;1.03;1.03;1.2;1.2;0.0
 Construction length (quantity):;0.0;0.0;0.0;7.5;5.3;9.0;13.4
 Construction length (cost):;0;0;500.0;1160.15;1065.68;3411.63;9047.88
 Construction length (cost incl surtax):;0;0;1456.0;3378.36;3103.25;9934.68;29812.75
