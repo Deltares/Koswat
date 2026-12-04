@@ -1,6 +1,7 @@
 from collections.abc import Callable
 
 import pytest
+from shapely import Point
 
 from koswat.dike.surroundings.point import (
     PointInfrastructureSurroundings,
@@ -18,6 +19,21 @@ class TestPointInfrastructureSurroundings:
         assert not _p_s.section
         assert not _p_s.location
         assert not _p_s.polderside_surroundings
+
+    @pytest.mark.parametrize(
+        "obstacle_type", [PointObstacleSurroundings, PointInfrastructureSurroundings]
+    )
+    def test_when_testing_equality_given_comparable_type_then_return_true(
+        self, obstacle_type: type[PointSurroundingsProtocol]
+    ):
+        # Given
+        _traject_order = 123
+        _this = PointInfrastructureSurroundings(traject_order=_traject_order)
+        _other = obstacle_type()
+        _other.traject_order = _traject_order
+
+        # When/Then
+        assert _this == _other
 
     def test_when_merge_given_valid_input_then_merges_correctly(self):
         # 1. Define test data.
@@ -101,3 +117,42 @@ class TestPointInfrastructureSurroundings:
 
         # 3. Verify expectations.
         assert _total_infra == expected_values
+
+    @pytest.fixture(params=[True, False], ids=["Polderside", "No polderside"])
+    def polderside_surroundings(self, request) -> tuple[dict, bool]:
+        if request.param:
+            return {0: 0}, True
+        return {}, False
+
+    @pytest.fixture(params=[True, False], ids=["Waterside", "No waterside"])
+    def waterside_surroundings(self, request) -> tuple[dict, bool]:
+        if request.param:
+            return {0: 0}, True
+        return {}, False
+
+    @pytest.fixture(name="infrastructure_surroundings")
+    def _get_infrastructure_surroundings(
+        self,
+        polderside_surroundings: tuple[dict, bool],
+        waterside_surroundings: tuple[dict, bool],
+    ):
+        return (
+            PointInfrastructureSurroundings(
+                polderside_surroundings=polderside_surroundings[0],
+                waterside_surroundings=waterside_surroundings[0],
+            ),
+            polderside_surroundings[1] or waterside_surroundings[1],
+        )
+
+    def test_when_has_surroundings_given_surroundings_then_returns_expected_value(
+        self, infrastructure_surroundings: tuple[PointInfrastructureSurroundings, bool]
+    ):
+        # 1. Define test data.
+        _infrastructure_surroundings = infrastructure_surroundings[0]
+        _expected_result = infrastructure_surroundings[1]
+
+        # 2. Run test.
+        _result = _infrastructure_surroundings.has_surroundings
+
+        # 3. Verify.
+        assert _result == _expected_result
