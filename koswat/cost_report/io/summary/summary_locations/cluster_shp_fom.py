@@ -20,7 +20,6 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 """
 
 from dataclasses import dataclass
-from typing import Optional
 
 from shapely import LineString, Point, Polygon
 
@@ -36,8 +35,8 @@ from koswat.strategies.strategy_location_reinforcement import (
 class ClusterShpFom:
     locations: list[StrategyLocationReinforcement]
     reinforced_profile: ReinforcementProfileProtocol
-    left_neighbour_extent: Optional[Point] = None
-    right_neighbour_extent: Optional[Point] = None
+    left_neighbour_extent: Point | None = None
+    right_neighbour_extent: Point | None = None
 
     @property
     def points_with_neighbour_extent(self) -> list[Point]:

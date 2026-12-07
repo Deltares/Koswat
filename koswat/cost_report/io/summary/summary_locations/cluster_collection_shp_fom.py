@@ -21,9 +21,9 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from itertools import groupby, pairwise
-from typing import Callable, Type
 
 from geopandas import GeoDataFrame
 
@@ -44,7 +44,7 @@ from koswat.strategies.strategy_location_reinforcement import (
 
 @dataclass
 class ClusterCollectionShpFom:
-    clusters: list[ClusterShpFom] = field(default_factory=lambda: [])
+    clusters: list[ClusterShpFom] = field(default_factory=list)
     crs_projection: str = "EPSG:28992"
 
     @classmethod
@@ -71,7 +71,7 @@ class ClusterCollectionShpFom:
 
         def to_cluster_shp_fom(
             key_group_tuple: tuple[
-                Type[ReinforcementProfileProtocol], list[StrategyLocationReinforcement]
+                type[ReinforcementProfileProtocol], list[StrategyLocationReinforcement]
             ],
         ) -> ClusterShpFom:
             return ClusterShpFom(
