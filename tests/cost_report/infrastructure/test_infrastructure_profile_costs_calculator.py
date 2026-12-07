@@ -1,7 +1,5 @@
 import math
 
-import pytest
-
 from koswat.cost_report.infrastructure.infrastructure_location_costs import (
     InfrastructureLocationCosts,
 )

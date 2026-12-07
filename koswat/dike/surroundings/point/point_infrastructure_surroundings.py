@@ -56,9 +56,9 @@ class PointInfrastructureSurroundings(PointSurroundingsProtocol):
         Overriding of the "magic" equality operator required
         so that `PointInfrastructureSurroundings` can be used as a key in a python dict.
         """
-        if not isinstance(value, type(self)):
+        if not isinstance(value, PointSurroundingsProtocol):
             return False
-        return self.traject_order == value.traject_order
+        return hash(self) == hash(value)
 
     def merge(self, other: PointSurroundingsProtocol) -> None:
         if not isinstance(other, PointInfrastructureSurroundings):
@@ -68,6 +68,16 @@ class PointInfrastructureSurroundings(PointSurroundingsProtocol):
 
         self.polderside_surroundings = self.imported_surroundings
         self.waterside_surroundings = other.imported_surroundings
+
+    @property
+    def has_surroundings(self) -> bool:
+        """
+        Indicate whether any surroundings are present after merging polderside and waterside surroundings.
+
+        Returns:
+            bool: True if any surroundings exist.
+        """
+        return bool(self.polderside_surroundings) or bool(self.waterside_surroundings)
 
     def _get_infrastructure_length(
         self,
