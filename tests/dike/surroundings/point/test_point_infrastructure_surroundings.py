@@ -46,6 +46,7 @@ class TestPointInfrastructureSurroundings:
         _other = PointInfrastructureSurroundings(
             imported_surroundings=_other_surroundings
         )
+        _other.set_waterside()
 
         # 2. Run test.
         _this.merge(_other)
