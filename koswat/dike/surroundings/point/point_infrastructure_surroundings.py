@@ -78,11 +78,12 @@ class PointInfrastructureSurroundings(PointSurroundingsProtocol):
                 f"Expected an instance of PointInfrastructureSurroundings, got {type(other)}"
             )
 
-        # Set the surroundings that are not set yet
-        if not self.polderside_surroundings:
-            self.polderside_surroundings = other.imported_surroundings
-            return
-        self.waterside_surroundings = other.imported_surroundings
+        # Take over the side(s) that `other` has set (see `set_polderside` and
+        # `set_waterside`), independent of the order of merging.
+        if other.polderside_surroundings:
+            self.polderside_surroundings = other.polderside_surroundings
+        if other.waterside_surroundings:
+            self.waterside_surroundings = other.waterside_surroundings
 
     @property
     def has_surroundings(self) -> bool:
