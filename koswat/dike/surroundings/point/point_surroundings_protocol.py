@@ -37,4 +37,10 @@ class PointSurroundingsProtocol(Protocol):
     location: Point
 
     def merge(self, other: PointSurroundingsProtocol) -> None:
+        """
+        Merge 2 instances of `PointSurroundingsProtocol`.
+
+        Args:
+            other (PointSurroundingsProtocol): The other instance to merge.
+        """
         pass

@@ -29,6 +29,9 @@ from koswat.configuration.io.config_sections import (
     InfrastructureSectionFom,
     SurroundingsSectionFom,
 )
+from koswat.configuration.io.csv.koswat_infrastructure_surroundings_csv_fom import (
+    KoswatInfrastructureSurroundingsCsvFom,
+)
 from koswat.configuration.io.csv.koswat_simple_surroundings_csv_reader import (
     KoswatSimpleSurroundingsCsvReader,
 )
@@ -146,8 +149,9 @@ class SurroundingsWrapperCollectionImporter(BuilderProtocol):
     def _csv_infrastructure_file_to_fom(
         self,
         csv_file: Path,
-    ) -> KoswatSurroundingsCsvFom:
-        return KoswatSurroundingsCsvReader().read(csv_file)
+    ) -> KoswatInfrastructureSurroundingsCsvFom:
+        _csv_fom = KoswatSurroundingsCsvReader().read(csv_file)
+        return KoswatInfrastructureSurroundingsCsvFom(_csv_fom.points_surroundings_list)
 
     def _process_infrastructure_file(
         self,
@@ -166,13 +170,16 @@ class SurroundingsWrapperCollectionImporter(BuilderProtocol):
             ),
             None,
         )
-        if _existing_fom:
-            if not infrastructure_type.is_polderside:
-                _existing_fom.merge(_csv_fom)
-                return _existing_fom
-            _csv_fom.merge(_existing_fom)
 
-        return _csv_fom
+        if not _existing_fom:
+            if infrastructure_type.is_polderside:
+                _csv_fom.set_polderside_infrastructure()
+            else:
+                _csv_fom.set_waterside_infrastructure()
+            return _csv_fom
+
+        _existing_fom.merge(_csv_fom)
+        return _existing_fom
 
     def _csv_dir_to_fom(self, csv_dir: Path, obstacle_types: dict[str, float]) -> tuple[
         KoswatSurroundingsCsvFom,

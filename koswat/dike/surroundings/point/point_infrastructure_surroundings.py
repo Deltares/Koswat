@@ -60,13 +60,28 @@ class PointInfrastructureSurroundings(PointSurroundingsProtocol):
             return False
         return hash(self) == hash(value)
 
+    def set_polderside(self) -> None:
+        """
+        Sets infrastructure for polderside
+        """
+        self.polderside_surroundings = self.imported_surroundings
+
+    def set_waterside(self) -> None:
+        """
+        Sets infrastructure for waterside
+        """
+        self.waterside_surroundings = self.imported_surroundings
+
     def merge(self, other: PointSurroundingsProtocol) -> None:
         if not isinstance(other, PointInfrastructureSurroundings):
             raise TypeError(
                 f"Expected an instance of PointInfrastructureSurroundings, got {type(other)}"
             )
 
-        self.polderside_surroundings = self.imported_surroundings
+        # Set the surroundings that are not set yet
+        if not self.polderside_surroundings:
+            self.polderside_surroundings = other.imported_surroundings
+            return
         self.waterside_surroundings = other.imported_surroundings
 
     @property

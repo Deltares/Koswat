@@ -96,7 +96,30 @@ class TestSurroundingsWrapperCollectionImporter:
         yield _temp_dir.parent
 
         # Remove the temporary directory.
-        shutil.rmtree(_temp_dir)
+        shutil.rmtree(_temp_dir.parent)
+
+    @pytest.fixture(
+        name="local_one_side_infra_fixture",
+        params=[True, False],
+        ids=["Polderside only", "Waterside only"],
+    )
+    def _get_local_one_side_infra_dir_(
+        self, request: pytest.FixtureRequest
+    ) -> Iterator[tuple[Path, bool]]:
+        _temp_dir = self._create_local_surroundings_dir_copy(
+            request, _surroundings_test_cases[0].values[0]
+        )
+
+        # Remove other side
+        _remove_pattern = "_binnendijks_"
+        if request.param:
+            _remove_pattern = "_buitendijks_"
+
+        for _file in (_temp_dir).glob(f"*{_remove_pattern}*"):
+            _file.unlink()
+
+        yield (_temp_dir.parent, request.param)
+        shutil.rmtree(_temp_dir.parent)
 
     @pytest.fixture(
         name="surroundings_section_fom_fixture",
@@ -214,6 +237,58 @@ class TestSurroundingsWrapperCollectionImporter:
                 assert_infrastructure_type(_sw.infrastructure_surroundings_wrapper, _it)
                 for _it in _sw.infrastructure_surroundings_wrapper.infrastructures_collection
             )
+
+    def test_when_build_given_only_waterside_or_polderside_then_return_wrapper_with_one_infra_side(
+        self,
+        local_one_side_infra_fixture: tuple[Path, bool],
+        surroundings_section_fom_fixture: SurroundingsSectionFom,
+        infrastructure_section_fom_fixture: InfrastructureSectionFom,
+        infrastructure_costs_settings_fixture: InfrastructureCostsSettings,
+    ):
+        # 1. Define test data.
+        assert isinstance(surroundings_section_fom_fixture, SurroundingsSectionFom)
+
+        _shp_file = test_data.joinpath("acceptance", "shp", "dike_locations.shp")
+        assert _shp_file.is_file()
+
+        _builder = SurroundingsWrapperCollectionImporter(
+            surroundings_database_dir=local_one_side_infra_fixture[0],
+            surroundings_section_fom=surroundings_section_fom_fixture,
+            infrastructure_section_fom=infrastructure_section_fom_fixture,
+            infrastructure_costs=infrastructure_costs_settings_fixture,
+            traject_loc_shp_file=_shp_file,
+            selected_locations=[
+                # For traject 10-1
+                "10-1-3-C-1-D-1",
+                "10-1-3-C-1-A",
+            ],
+        )
+
+        _is_polderside = local_one_side_infra_fixture[1]
+
+        # 2. Run test.
+        _surroundings_wrapper_list = _builder.build()
+
+        # 3. Verify expectations (specific for the case present in the test data).
+        assert len(_surroundings_wrapper_list) == 2
+
+        _first_infra_point = next(
+            (
+                _point
+                for _point in _surroundings_wrapper_list[0]
+                .infrastructure_surroundings_wrapper.infrastructures_collection[
+                    "roads_class_2"
+                ]
+                .points
+                if bool(_point.polderside_surroundings)
+                or bool(_point.waterside_surroundings)
+            ),
+            None,
+        )
+        assert _first_infra_point is not None
+
+        assert bool(_first_infra_point.polderside_surroundings) == _is_polderside
+        assert bool(_first_infra_point.waterside_surroundings) != _is_polderside
 
     def test_when_build_given_location_mismatch_then_exception_raised(
         self,
