@@ -1,7 +1,6 @@
 from collections.abc import Callable
 
 import pytest
-from shapely import Point
 
 from koswat.dike.surroundings.point import (
     PointInfrastructureSurroundings,
@@ -118,14 +117,22 @@ class TestPointInfrastructureSurroundings:
         # 3. Verify expectations.
         assert _total_infra == expected_values
 
-    @pytest.fixture(params=[True, False], ids=["Polderside", "No polderside"])
-    def polderside_surroundings(self, request) -> tuple[dict, bool]:
+    @pytest.fixture(
+        params=[True, False],
+        ids=["Polderside", "No polderside"],
+        name="polderside_surroundings",
+    )
+    def _get_polderside_surroundings(self, request) -> tuple[dict, bool]:
         if request.param:
             return {0: 0}, True
         return {}, False
 
-    @pytest.fixture(params=[True, False], ids=["Waterside", "No waterside"])
-    def waterside_surroundings(self, request) -> tuple[dict, bool]:
+    @pytest.fixture(
+        params=[True, False],
+        ids=["Waterside", "No waterside"],
+        name="waterside_surroundings",
+    )
+    def _get_waterside_surroundings(self, request) -> tuple[dict, bool]:
         if request.param:
             return {0: 0}, True
         return {}, False
