@@ -48,16 +48,3 @@ class SummaryLocationsShpExporter(KoswatExporterProtocol):
         _clusters.base_layer.to_file(_measures)
         _clusters.initial_state.to_file(_old)
         _clusters.new_state.to_file(_new)
-
-        # Get clusters for steps
-        _step_clusters = ClusterCollectionShpFom.from_summary(
-            koswat_summary, lambda x: x.get_selected_measure_steps()[1]
-        ).generate_geodataframes()
-
-        if not _step_clusters.is_valid():
-            return
-
-        # Export clusters to file
-        _step_clusters.new_state.to_file(
-            export_path.joinpath("summary_locations_step.shp")
-        )

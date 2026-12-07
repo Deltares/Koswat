@@ -21,9 +21,9 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from itertools import groupby, pairwise
-from typing import Callable, Type
 
 from geopandas import GeoDataFrame
 
@@ -44,7 +44,7 @@ from koswat.strategies.strategy_location_reinforcement import (
 
 @dataclass
 class ClusterCollectionShpFom:
-    clusters: list[ClusterShpFom] = field(default_factory=lambda: [])
+    clusters: list[ClusterShpFom] = field(default_factory=list)
     crs_projection: str = "EPSG:28992"
 
     @classmethod
@@ -71,7 +71,7 @@ class ClusterCollectionShpFom:
 
         def to_cluster_shp_fom(
             key_group_tuple: tuple[
-                Type[ReinforcementProfileProtocol], list[StrategyLocationReinforcement]
+                type[ReinforcementProfileProtocol], list[StrategyLocationReinforcement]
             ],
         ) -> ClusterShpFom:
             return ClusterShpFom(
@@ -118,17 +118,14 @@ class ClusterCollectionShpFom:
                 "lengte": len(cluster_shp_fom.locations),
                 "bs_pld_oud": cluster_shp_fom.old_polderside_width,
                 "bs_pld_nw": cluster_shp_fom.new_polderside_width,
+                "bs_wtr_oud": cluster_shp_fom.old_waterside_width,
+                "bs_wtr_nw": cluster_shp_fom.new_waterside_width,
             }
 
-            def buffered_entry(buffered_value: float) -> dict:
-                return _base_dict | dict(
-                    geometry=cluster_shp_fom.get_buffered_geometry(buffered_value)
-                )
-
             return (
-                _base_dict | dict(geometry=cluster_shp_fom.base_geometry),
-                buffered_entry(cluster_shp_fom.old_polderside_width),
-                buffered_entry(cluster_shp_fom.new_polderside_width),
+                _base_dict | {"geometry": cluster_shp_fom.base_geometry},
+                _base_dict | {"geometry": cluster_shp_fom.get_buffered_old_geometry()},
+                _base_dict | {"geometry": cluster_shp_fom.get_buffered_new_geometry()},
             )
 
         def dict_list_to_gdf(dict_entries: list[dict]) -> GeoDataFrame:
