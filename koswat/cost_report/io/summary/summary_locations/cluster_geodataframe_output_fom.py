@@ -33,13 +33,14 @@ class ClusterGeoDataFrameOutputFom(FileObjectModelProtocol):
     initial_state: GeoDataFrame | None
     new_state: GeoDataFrame | None
 
-    def __init__(self, gdf_tuples: tuple[GeoDataFrame]):
+    def __init__(self, gdf_tuples: tuple[GeoDataFrame, ...]):
         self.base_layer = None
         self.initial_state = None
         self.new_state = None
 
         if not gdf_tuples:
             return
+
         self.base_layer = gdf_tuples[0]
         self.initial_state = gdf_tuples[1]
         self.new_state = gdf_tuples[2]
@@ -56,5 +57,12 @@ class ClusterGeoDataFrameOutputFom(FileObjectModelProtocol):
             return gdf is not None
 
         return all(
-            map(validate_gdf, [self.base_layer, self.initial_state, self.new_state])
+            map(
+                validate_gdf,
+                [
+                    self.base_layer,
+                    self.initial_state,
+                    self.new_state,
+                ],
+            )
         )
