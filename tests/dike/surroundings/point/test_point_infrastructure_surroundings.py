@@ -135,3 +135,50 @@ class TestPointInfrastructureSurroundings:
 
         # 3. Verify expectations.
         assert _total_infra == expected_values
+
+    @pytest.fixture(
+        params=[True, False],
+        ids=["Polderside", "No polderside"],
+        name="polderside_surroundings",
+    )
+    def _get_polderside_surroundings(self, request) -> tuple[dict, bool]:
+        if request.param:
+            return {0: 0}, True
+        return {}, False
+
+    @pytest.fixture(
+        params=[True, False],
+        ids=["Waterside", "No waterside"],
+        name="waterside_surroundings",
+    )
+    def _get_waterside_surroundings(self, request) -> tuple[dict, bool]:
+        if request.param:
+            return {0: 0}, True
+        return {}, False
+
+    @pytest.fixture(name="infrastructure_surroundings")
+    def _get_infrastructure_surroundings(
+        self,
+        polderside_surroundings: tuple[dict, bool],
+        waterside_surroundings: tuple[dict, bool],
+    ):
+        return (
+            PointInfrastructureSurroundings(
+                polderside_surroundings=polderside_surroundings[0],
+                waterside_surroundings=waterside_surroundings[0],
+            ),
+            polderside_surroundings[1] or waterside_surroundings[1],
+        )
+
+    def test_when_has_surroundings_given_surroundings_then_returns_expected_value(
+        self, infrastructure_surroundings: tuple[PointInfrastructureSurroundings, bool]
+    ):
+        # 1. Define test data.
+        _infrastructure_surroundings = infrastructure_surroundings[0]
+        _expected_result = infrastructure_surroundings[1]
+
+        # 2. Run test.
+        _result = _infrastructure_surroundings.has_surroundings
+
+        # 3. Verify.
+        assert _result == _expected_result
