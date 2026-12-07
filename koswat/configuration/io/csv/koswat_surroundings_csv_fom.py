@@ -80,23 +80,3 @@ class KoswatSurroundingsCsvFom(KoswatCsvFomProtocol):
                 self.points_surroundings_list.append(_point)
             else:
                 _as_dict[_point.location].merge(_point)
-
-    def set_polderside_infrastructure(self) -> None:
-        """
-        Set the infrastructure surroundings for polderside.
-        """
-        if isinstance(self.points_surroundings_list[0], PointSurroundingsProtocol):
-            raise TypeError("Expected PointInfrastructureSurroundings")
-
-        for _point in self.points_surroundings_list:
-            _point.set_polderside()
-
-    def set_waterside_infrastructure(self) -> None:
-        """
-        Set the infrastructure surroundings for waterside.
-        """
-        if isinstance(self.points_surroundings_list[0], PointSurroundingsProtocol):
-            raise TypeError("Expected PointInfrastructureSurroundings")
-
-        for _point in self.points_surroundings_list:
-            _point.set_waterside()

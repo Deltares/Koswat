@@ -29,6 +29,9 @@ from koswat.configuration.io.config_sections import (
     InfrastructureSectionFom,
     SurroundingsSectionFom,
 )
+from koswat.configuration.io.csv.koswat_infrastructure_surroundings_csv_fom import (
+    KoswatInfrastructureSurroundingsCsvFom,
+)
 from koswat.configuration.io.csv.koswat_simple_surroundings_csv_reader import (
     KoswatSimpleSurroundingsCsvReader,
 )
@@ -146,8 +149,9 @@ class SurroundingsWrapperCollectionImporter(BuilderProtocol):
     def _csv_infrastructure_file_to_fom(
         self,
         csv_file: Path,
-    ) -> KoswatSurroundingsCsvFom:
-        return KoswatSurroundingsCsvReader().read(csv_file)
+    ) -> KoswatInfrastructureSurroundingsCsvFom:
+        _csv_fom = KoswatSurroundingsCsvReader().read(csv_file)
+        return KoswatInfrastructureSurroundingsCsvFom(_csv_fom.points_surroundings_list)
 
     def _process_infrastructure_file(
         self,
