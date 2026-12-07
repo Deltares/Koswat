@@ -34,30 +34,13 @@ class TestPointInfrastructureSurroundings:
         # When/Then
         assert _this == _other
 
-    @pytest.mark.parametrize("is_polderside", [True, False])
-    def test_when_set_infrastructure_given_is_polderside_then_sets_the_correct_surroundings(
-        self, is_polderside: bool
-    ):
-        # 1. Define test data.
-        _ps = PointInfrastructureSurroundings(imported_surroundings={1: 1})
-
-        # 2. Run test.
-        _ps.set_infrastructure(is_polderside)
-
-        # 3. Verify expectations.
-        assert any(_ps.polderside_surroundings) == is_polderside
-        assert any(_ps.waterside_surroundings) == (not is_polderside)
-
-    @pytest.mark.parametrize("is_polderside", [True, False])
-    def test_when_merge_given_valid_input_then_merges_correctly(
-        self, is_polderside: bool
-    ):
+    def test_when_merge_given_valid_input_then_merges_correctly(self):
         # 1. Define test data.
         _this_surroundings = {10.0: 1.0, 20.0: 2.0}
         _this = PointInfrastructureSurroundings(
             imported_surroundings=_this_surroundings
         )
-        _this.set_infrastructure(is_polderside)
+        _this.set_polderside()
 
         _other_surroundings = {50.0: 5.0, 60.0: 6.0}
         _other = PointInfrastructureSurroundings(
@@ -68,8 +51,8 @@ class TestPointInfrastructureSurroundings:
         _this.merge(_other)
 
         # 3. Verify expectations.
-        assert (_this.polderside_surroundings == _this_surroundings) == is_polderside
-        assert (_this.waterside_surroundings == _other_surroundings) == is_polderside
+        assert _this.polderside_surroundings == _this_surroundings
+        assert _this.waterside_surroundings == _other_surroundings
 
     def test_when_merge_given_invalid_input_then_raises_type_error(self):
         _polderside = PointInfrastructureSurroundings()

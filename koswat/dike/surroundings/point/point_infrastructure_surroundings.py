@@ -60,17 +60,17 @@ class PointInfrastructureSurroundings(PointSurroundingsProtocol):
             return False
         return hash(self) == hash(value)
 
-    def set_infrastructure(self, is_polderside: bool) -> None:
+    def set_polderside(self) -> None:
         """
-        Sets infrastructure for polderside or waterside.
+        Sets infrastructure for polderside
+        """
+        self.polderside_surroundings = self.imported_surroundings
 
-        Args:
-            is_polderside (bool): if True the polderside infra needs to be set. Otherwise waterside.
+    def set_waterside(self) -> None:
         """
-        if is_polderside:
-            self.polderside_surroundings = self.imported_surroundings
-        else:
-            self.waterside_surroundings = self.imported_surroundings
+        Sets infrastructure for waterside
+        """
+        self.waterside_surroundings = self.imported_surroundings
 
     def merge(self, other: PointSurroundingsProtocol) -> None:
         if not isinstance(other, PointInfrastructureSurroundings):

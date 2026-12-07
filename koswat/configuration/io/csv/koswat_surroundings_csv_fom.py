@@ -25,9 +25,6 @@ from dataclasses import dataclass, field
 
 from koswat.core.io.csv.koswat_csv_fom_protocol import KoswatCsvFomProtocol
 from koswat.dike.surroundings.point import PointSurroundingsProtocol
-from koswat.dike.surroundings.point.point_infrastructure_surroundings import (
-    PointInfrastructureSurroundings,
-)
 
 
 @dataclass
@@ -84,14 +81,22 @@ class KoswatSurroundingsCsvFom(KoswatCsvFomProtocol):
             else:
                 _as_dict[_point.location].merge(_point)
 
-    def set_infrastructure(self, is_polderside: bool) -> None:
+    def set_polderside_infrastructure(self) -> None:
         """
-        Set the infrastructure surroundings for polderside or waterside.
+        Set the infrastructure surroundings for polderside.
+        """
+        if isinstance(self.points_surroundings_list[0], PointSurroundingsProtocol):
+            raise TypeError("Expected PointInfrastructureSurroundings")
 
-        Args:
-            is_polderside (bool): True if polderside, False if waterside.
-        """
         for _point in self.points_surroundings_list:
-            if not isinstance(_point, PointInfrastructureSurroundings):
-                raise TypeError("Expected PointInfrastructureSurroundings")
-            _point.set_infrastructure(is_polderside)
+            _point.set_polderside()
+
+    def set_waterside_infrastructure(self) -> None:
+        """
+        Set the infrastructure surroundings for waterside.
+        """
+        if isinstance(self.points_surroundings_list[0], PointSurroundingsProtocol):
+            raise TypeError("Expected PointInfrastructureSurroundings")
+
+        for _point in self.points_surroundings_list:
+            _point.set_waterside()

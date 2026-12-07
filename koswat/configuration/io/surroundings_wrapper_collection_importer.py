@@ -168,7 +168,10 @@ class SurroundingsWrapperCollectionImporter(BuilderProtocol):
         )
 
         if not _existing_fom:
-            _csv_fom.set_infrastructure(infrastructure_type.is_polderside)
+            if infrastructure_type.is_polderside:
+                _csv_fom.set_polderside_infrastructure()
+            else:
+                _csv_fom.set_waterside_infrastructure()
             return _csv_fom
 
         _existing_fom.merge(_csv_fom)

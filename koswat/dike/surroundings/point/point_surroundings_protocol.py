@@ -41,6 +41,6 @@ class PointSurroundingsProtocol(Protocol):
         Merge 2 instances of `PointSurroundingsProtocol`.
 
         Args:
-            other (PointSurroundingsProtocol): _description_
+            other (PointSurroundingsProtocol): The other instance to merge.
         """
         pass
