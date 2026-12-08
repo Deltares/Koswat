@@ -162,6 +162,11 @@ class SurroundingsWrapperCollectionImporter(BuilderProtocol):
         ],
     ) -> KoswatSurroundingsCsvFom:
         _csv_fom = self._csv_infrastructure_file_to_fom(csv_file)
+        if infrastructure_type.is_polderside:
+            _csv_fom.set_polderside_infrastructure()
+        else:
+            _csv_fom.set_waterside_infrastructure()
+
         _existing_fom = next(
             (
                 _fom
@@ -172,10 +177,6 @@ class SurroundingsWrapperCollectionImporter(BuilderProtocol):
         )
 
         if not _existing_fom:
-            if infrastructure_type.is_polderside:
-                _csv_fom.set_polderside_infrastructure()
-            else:
-                _csv_fom.set_waterside_infrastructure()
             return _csv_fom
 
         _existing_fom.merge(_csv_fom)

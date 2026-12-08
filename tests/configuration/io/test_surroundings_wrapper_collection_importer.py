@@ -42,6 +42,9 @@ def get_surroundings_test_cases(surroundings_dir: Path) -> list[pytest.param]:
 _surroundings_test_cases = get_surroundings_test_cases(
     test_data.joinpath("acceptance", "surroundings_analysis")
 )
+_surroundings_test_case_params = [
+    pytest.param(_stc.values[0], id=_stc.id) for _stc in _surroundings_test_cases
+]
 
 
 class TestSurroundingsWrapperCollectionImporter:
@@ -81,17 +84,13 @@ class TestSurroundingsWrapperCollectionImporter:
         shutil.copytree(surroundings_path, _temp_dir)
         return _temp_dir
 
-    @pytest.fixture(
-        name="local_surroundings_dir_copy_fixture",
-        params=[_stc.values for _stc in _surroundings_test_cases],
-        ids=[_stc.id for _stc in _surroundings_test_cases],
-    )
+    @pytest.fixture(name="local_surroundings_dir_copy_fixture")
     def _get_local_surroundings_dir_copy_fixture(
         self, request: pytest.FixtureRequest
     ) -> Iterator[Path]:
         # Remember! The database dir is the parent as in theory more
         # traject's surroundings are available in said dir.
-        _temp_dir = self._create_local_surroundings_dir_copy(request, request.param[0])
+        _temp_dir = self._create_local_surroundings_dir_copy(request, request.param)
 
         yield _temp_dir.parent
 
@@ -168,6 +167,11 @@ class TestSurroundingsWrapperCollectionImporter:
             adding_roads_unknown=10.0,
         )
 
+    @pytest.mark.parametrize(
+        "local_surroundings_dir_copy_fixture",
+        _surroundings_test_case_params,
+        indirect=True,
+    )
     def test_given_valid_surroundings_path_when_build_returns_surrounding_wrapper(
         self,
         local_surroundings_dir_copy_fixture: Path,
@@ -237,6 +241,63 @@ class TestSurroundingsWrapperCollectionImporter:
                 assert_infrastructure_type(_sw.infrastructure_surroundings_wrapper, _it)
                 for _it in _sw.infrastructure_surroundings_wrapper.infrastructures_collection
             )
+
+    @pytest.mark.parametrize(
+        "local_surroundings_dir_copy_fixture",
+        [_surroundings_test_case_params[0]],
+        indirect=True,
+    )
+    def test_when_build_given_both_sides_with_only_waterside_values_then_merge_properly(
+        self,
+        local_surroundings_dir_copy_fixture: Path,
+        surroundings_section_fom_fixture: SurroundingsSectionFom,
+        infrastructure_section_fom_fixture: InfrastructureSectionFom,
+        infrastructure_costs_settings_fixture: InfrastructureCostsSettings,
+    ):
+        # 1. Define test data.
+        assert isinstance(surroundings_section_fom_fixture, SurroundingsSectionFom)
+
+        _shp_file = test_data.joinpath("acceptance", "shp", "dike_locations.shp")
+        assert _shp_file.is_file()
+
+        _builder = SurroundingsWrapperCollectionImporter(
+            surroundings_database_dir=local_surroundings_dir_copy_fixture,
+            surroundings_section_fom=surroundings_section_fom_fixture,
+            infrastructure_section_fom=infrastructure_section_fom_fixture,
+            infrastructure_costs=infrastructure_costs_settings_fixture,
+            traject_loc_shp_file=_shp_file,
+            selected_locations=[
+                # For traject 10-1
+                "10-1-3-C-1-D-1",
+                "10-1-3-C-1-A",
+                # For traject 10-2
+                "10-1-4-C-1-B",
+                "10-1-4-B-1-B-1",
+                # For traject 10-3
+                "10-1-2-A-1-A",
+                "10-1-1-A-1-A",
+            ],
+        )
+
+        # 2. Run test.
+        _surroundings_wrapper_list = _builder.build()
+
+        # 3. Verify expectations
+        _point_to_validate = next(
+            (
+                x
+                for x in _surroundings_wrapper_list[0]
+                .infrastructure_surroundings_wrapper.infrastructures_collection[
+                    "roads_class_2"
+                ]
+                .points
+                if x.traject_order == 14987
+            ),
+            None,
+        )
+        assert _point_to_validate is not None
+        assert len(_point_to_validate.polderside_surroundings) == 0
+        assert len(_point_to_validate.waterside_surroundings) > 0
 
     def test_when_build_given_only_waterside_or_polderside_then_return_wrapper_with_one_infra_side(
         self,
@@ -323,6 +384,11 @@ class TestSurroundingsWrapperCollectionImporter:
         with pytest.raises(ValueError, match="Location mismatch"):
             _builder.build()
 
+    @pytest.mark.parametrize(
+        "local_surroundings_dir_copy_fixture",
+        _surroundings_test_case_params,
+        indirect=True,
+    )
     def test_given_no_matching_obstacle_files_when_build_then_no_wrappers_returned(
         self,
         local_surroundings_dir_copy_fixture: Path,
