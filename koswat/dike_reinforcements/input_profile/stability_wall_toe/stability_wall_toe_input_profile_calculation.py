@@ -68,10 +68,12 @@ class StabilityWallToeInputProfileCalculation(
         stability_wall_settings: KoswatStabilityWallToeSettings,
         seepage_length: float,
         stab_wall: bool,
+        new_crest_height: float,
     ) -> float:
         if stab_wall:
-            _length_stability = (old_data.polderside_ground_level + 1) - (
-                old_data.pleistocene - 1
+            _dike_height = (new_crest_height - 0.5) - old_data.polderside_ground_level
+            _length_stability = (
+                _dike_height * 2 + old_data.thickness_cover_layer * 3 + 1
             )
         else:
             _length_stability = 0
@@ -83,7 +85,7 @@ class StabilityWallToeInputProfileCalculation(
             # Length of wall zoals bij kwelscherm
             _length_piping = (
                 (seepage_length / 6)
-                + (old_data.polderside_ground_level - old_data.aquifer)
+                + old_data.thickness_cover_layer
                 + 1  # 1 m in bestaande dijklichaam
             )
 
@@ -144,16 +146,17 @@ class StabilityWallToeInputProfileCalculation(
             * _reinforced_data.polderside_slope
             + _reinforced_data.polderside_berm_width
         )
-        _seepage_length = max(
-            _polderside_berm_calculator.dikebase_piping_new - _dikebase_piping_realized,
-            0,
+        _dikebase_piping_needed = (
+            _polderside_berm_calculator.dikebase_piping_old + self.scenario.d_p
         )
+        _seepage_length = max(_dikebase_piping_needed - _dikebase_piping_realized, 0)
         _stab_wall = isinstance(_polderside_berm_calculator, NoBermCalculator)
         _reinforced_data.construction_length = self._calculate_length_stability_wall(
             self.base_profile.input_data,
             self.reinforcement_settings.stability_wall_toe_settings,
             _seepage_length,
             _stab_wall,
+            _reinforced_data.crest_height,
         )
         _reinforced_data.construction_type = self._determine_construction_type(
             _reinforced_data.construction_length,

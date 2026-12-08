@@ -1,7 +1,7 @@
 Profile type;Grondmaatregel binnendijks;Grondmaatregel buitendijks;Verticale piping oplossing;Kwelscherm;Stabiliteitswand teen;Stabiliteitswand kruin;Kistdam
-Strategy reinforcement order;0;-1;1;-1;2;3;4
-Cost per km (Euro/km);1330840.4;1851563.32;1066875.52;4014236.52;3369338.51;4536328.1;10226331.71
-Cost per km incl surtax (Euro/km);2349730.3;3785424.27;2213847.49;7784408.99;7437592.53;10531079.36;27358298.45
+Strategy reinforcement order;0;1;-1;2;3;4;5
+Cost per km (Euro/km);1330840.4;2390952.47;1066875.52;4014236.52;5224510.43;8231566.1;13221772.51
+Cost per km incl surtax (Euro/km);2349730.3;4672719.43;2213847.49;7784408.99;11914122.38;19447688.66;35416034.2
 New grass volume (quantity):;14.85;14.86;5.85;2.85;1.4;0.84;0.06
 New grass volume (cost):;184.79;184.92;72.83;35.51;17.38;10.51;0.69
 New grass volume (cost incl surtax):;360.89;402.56;142.23;69.34;37.83;22.88;1.49
@@ -32,19 +32,19 @@ New core layer surface (cost incl surtax):;15.0;82.44;15.0;15.0;12.65;11.14;21.9
 New ground level surface (quantity):;50.0;50.04;20.0;10.0;4.75;2.76;-0.0
 New ground level surface (cost):;12.5;12.51;5.0;2.5;1.19;0.69;-0.0
 New ground level surface (cost incl surtax):;24.41;27.23;9.76;4.88;2.58;1.5;-0.0
-Land purchase surface polderside (quantity):;50.0;50.04;20.0;10.0;4.75;2.76;-0.0
-Land purchase surface polderside (cost):;461.0;461.33;184.4;1766.2;838.24;486.76;-0.0
-Land purchase surface polderside (cost incl surtax):;650.93;758.89;260.37;2493.87;1378.9;800.73;-0.0
+Land purchase surface polderside (quantity):;50.0;10.0;20.0;10.0;4.75;2.76;-0.0
+Land purchase surface polderside (cost):;461.0;200.0;184.4;1766.2;838.24;486.76;-0.0
+Land purchase surface polderside (cost incl surtax):;650.93;329.0;260.37;2493.87;1378.9;800.73;-0.0
 Land purchase surface waterside (quantity):;0.0;40.04;0.0;0.0;0.0;0.0;0.0
-Land purchase surface waterside (cost):;nan;nan;nan;nan;nan;nan;nan
-Land purchase surface waterside (cost incl surtax):;nan;nan;nan;nan;nan;nan;nan
-Construction length (quantity):;0.0;0.0;0.0;12.5;9.9;10.4;14.7
-Construction length (cost):;0;0;500.0;1956.78;2324.09;3874.8;9932.89
-Construction length (cost incl surtax):;0;0;1206.5;4721.71;5608.03;9349.88;26719.48
-Total measure meters;0;0;3202;0;394;0;131
-Total measure cost;0.0;0.0;3416135.42;0.0;1327519.37;0.0;1339649.45;6083304.24
-Total measure cost incl surtax;0.0;0.0;7088739.67;0.0;2930411.46;0.0;3583937.1;13603088.23
-Infrastructure cost;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0
-Infrastructure cost incl surtax;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0
-Total cost;0.0;0.0;3416135.42;0.0;1327519.37;0.0;1339649.45;6083304.24
-Total cost incl surtax;0.0;0.0;7088739.67;0.0;2930411.46;0.0;3583937.1;13603088.23
+Land purchase surface waterside (cost):;0.0;800.72;0.0;0.0;0.0;0.0;0.0
+Land purchase surface waterside (cost incl surtax):;0.0;1317.19;0.0;0.0;0.0;0.0;0.0
+Construction length (quantity):;0.0;0.0;0.0;12.5;15.0;19.1;19.1
+Construction length (cost):;0;0;500.0;1956.78;4179.26;7570.03;12928.33
+Construction length (cost incl surtax):;0;0;1206.5;4721.71;10084.56;18266.49;34777.22
+Total measure meters;1968;783;0;706;62;77;131
+Total measure cost;2619093.9;1872115.79;0.0;2834050.98;323919.65;633830.59;1732052.2;10015063.11
+Total measure cost incl surtax;4624269.22;3658739.31;0.0;5495792.74;738675.59;1497472.03;4639500.48;20654449.37
+Infrastructure cost;629327.3;237891.96;0.0;243909.54;23664.3;23083.26;45704.16;1203580.52
+Infrastructure cost incl surtax;1518566.77;574033.3;0.0;588553.72;57101.96;55699.91;110284.14;2904239.8
+Total cost;3248421.2;2110007.75;0.0;3077960.52;347583.95;656913.85;1777756.36;11218643.63
+Total cost incl surtax;6142835.99;4232772.61;0.0;6084346.46;795777.55;1553171.94;4749784.62;23558689.17

@@ -38,8 +38,8 @@ class TestCofferdamInputProfileCalculation:
     @pytest.mark.parametrize(
         "soil_polderside_berm_width, expected",
         [
-            pytest.param(0.0, 13.5, id="soil_polderside_berm_width=0"),
-            pytest.param(30.0, 14.5, id="soil_polderside_berm_width=30"),
+            pytest.param(0.0, 16.5, id="soil_polderside_berm_width=0"),
+            pytest.param(75.0, 18.0, id="soil_polderside_berm_width=75"),
         ],
     )
     def test__calculate_length_cofferdam(
@@ -47,8 +47,8 @@ class TestCofferdamInputProfileCalculation:
     ):
         @dataclass
         class MockInputData(KoswatInputProfileProtocol):
-            pleistocene: float
-            aquifer: float
+            thickness_cover_layer: float
+            polderside_ground_level: float
 
         @dataclass
         class MockSettings(KoswatCofferdamSettings):
@@ -56,7 +56,9 @@ class TestCofferdamInputProfileCalculation:
             max_length_cofferdam: float
 
         # 1. Define test data.
-        _input_data = MockInputData(pleistocene=-5, aquifer=-2)
+        _input_data = MockInputData(
+            thickness_cover_layer=2.0, polderside_ground_level=4.0
+        )
         _cofferdam_settings = MockSettings(
             min_length_cofferdam=0.0, max_length_cofferdam=99
         )
@@ -155,5 +157,4 @@ class TestCofferdamInputProfileCalculation:
         assert _result.ground_price_unbuilt == 10
         assert _result.ground_price_waterside == 20
         assert _result.factor_settlement == 1.2
-        assert _result.pleistocene == -6.7
-        assert _result.aquifer == -2.3
+        assert _result.thickness_cover_layer == 2.0

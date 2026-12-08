@@ -66,13 +66,17 @@ class CofferdamInputProfileCalculation(
         seepage_length: float,
         new_crest_height: float,
     ) -> float:
-        _length_stability = (new_crest_height - 0.5) - (old_data.pleistocene - 1.0)
+        _dike_height = (new_crest_height - 0.5) - old_data.polderside_ground_level
+        _length_stability = (_dike_height + old_data.thickness_cover_layer) * 3
         if seepage_length == 0.0:
             # Length of wall is not determined by piping.
             _length_piping = 0.0
         else:
             _length_piping = (
-                (seepage_length / 6.0) + (new_crest_height - 0.5) - old_data.aquifer
+                (seepage_length / 6.0)
+                + old_data.thickness_cover_layer
+                + (new_crest_height - 0.5)
+                - old_data.polderside_ground_level
             )
 
         return round(

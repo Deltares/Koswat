@@ -24,6 +24,5 @@ def _get_valid_input_data_fixture() -> Iterator[KoswatInputProfileProtocol]:
         ground_price_unbuilt=10,
         ground_price_waterside=20,
         factor_settlement=1.2,
-        pleistocene=-6.7,
-        aquifer=-2.3,
+        thickness_cover_layer=2.0,
     )

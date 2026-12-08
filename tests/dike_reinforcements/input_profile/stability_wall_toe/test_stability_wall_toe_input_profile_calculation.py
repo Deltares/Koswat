@@ -43,7 +43,7 @@ class TestStabilityWallToeInputProfileCalculation:
             pytest.param(
                 0.0,
                 True,
-                8.0,
+                14.0,
                 id="seepage_length=0_stab_wall=True",
             ),
             pytest.param(
@@ -53,16 +53,16 @@ class TestStabilityWallToeInputProfileCalculation:
                 id="seepage_length=0_stab_wall=False",
             ),
             pytest.param(
-                30.0,
+                75.0,
                 True,
-                9.0,
-                id="seepage_length=30_stab_wall=True",
+                15.5,
+                id="seepage_length=75_stab_wall=True",
             ),
             pytest.param(
-                30.0,
+                75.0,
                 False,
-                9.0,
-                id="seepage_length=30_stab_wall=False",
+                15.5,
+                id="seepage_length=75_stab_wall=False",
             ),
         ],
     )
@@ -75,8 +75,7 @@ class TestStabilityWallToeInputProfileCalculation:
         @dataclass
         class MockInputData(KoswatInputProfileProtocol):
             polderside_ground_level: float
-            pleistocene: float
-            aquifer: float
+            thickness_cover_layer: float
 
         @dataclass
         class MockSettings(KoswatStabilityWallCrestSettings):
@@ -85,12 +84,13 @@ class TestStabilityWallToeInputProfileCalculation:
 
         # 1. Define test data.
         _input_data = MockInputData(
-            polderside_ground_level=1.0, pleistocene=-5.0, aquifer=-2.0
+            polderside_ground_level=4.0, thickness_cover_layer=2.0
         )
         _stability_wall_settings = MockSettings(
             min_length_stability_wall=0,
             max_length_stability_wall=99,
         )
+        _new_crest_height = 8
 
         # 2. Run test.
         _result = (
@@ -99,6 +99,7 @@ class TestStabilityWallToeInputProfileCalculation:
                 _stability_wall_settings,
                 seepage_length,
                 stab_wall,
+                _new_crest_height,
             )
         )
 
@@ -169,5 +170,4 @@ class TestStabilityWallToeInputProfileCalculation:
         assert _result.ground_price_builtup == 150
         assert _result.ground_price_unbuilt == 10
         assert _result.factor_settlement == 1.2
-        assert _result.pleistocene == -6.7
-        assert _result.aquifer == -2.3
+        assert _result.thickness_cover_layer == 2.0
