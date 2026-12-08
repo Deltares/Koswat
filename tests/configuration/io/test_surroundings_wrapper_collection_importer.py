@@ -296,8 +296,8 @@ class TestSurroundingsWrapperCollectionImporter:
             None,
         )
         assert _point_to_validate is not None
-        assert _point_to_validate.polderside_surroundings is None
-        assert _point_to_validate.waterside_surroundings is not None
+        assert len(_point_to_validate.polderside_surroundings) == 0
+        assert len(_point_to_validate.waterside_surroundings) > 0
 
     def test_when_build_given_only_waterside_or_polderside_then_return_wrapper_with_one_infra_side(
         self,
