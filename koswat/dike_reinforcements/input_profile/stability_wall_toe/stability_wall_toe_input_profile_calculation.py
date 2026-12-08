@@ -73,9 +73,7 @@ class StabilityWallToeInputProfileCalculation(
         if stab_wall:
             _dike_height = (new_crest_height - 0.5) - old_data.polderside_ground_level
             _length_stability = (
-                _dike_height * 2
-                + old_data.thickness_cover_layer * 3
-                + 1
+                _dike_height * 2 + old_data.thickness_cover_layer * 3 + 1
             )
         else:
             _length_stability = 0
@@ -148,7 +146,9 @@ class StabilityWallToeInputProfileCalculation(
             * _reinforced_data.polderside_slope
             + _reinforced_data.polderside_berm_width
         )
-        _dikebase_piping_needed = (_polderside_berm_calculator.dikebase_piping_old + self.scenario.d_p)
+        _dikebase_piping_needed = (
+            _polderside_berm_calculator.dikebase_piping_old + self.scenario.d_p
+        )
         _seepage_length = max(_dikebase_piping_needed - _dikebase_piping_realized, 0)
         _stab_wall = isinstance(_polderside_berm_calculator, NoBermCalculator)
         _reinforced_data.construction_length = self._calculate_length_stability_wall(

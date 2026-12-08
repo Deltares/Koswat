@@ -56,7 +56,9 @@ class TestCofferdamInputProfileCalculation:
             max_length_cofferdam: float
 
         # 1. Define test data.
-        _input_data = MockInputData(thickness_cover_layer=2.0, polderside_ground_level=4.0)
+        _input_data = MockInputData(
+            thickness_cover_layer=2.0, polderside_ground_level=4.0
+        )
         _cofferdam_settings = MockSettings(
             min_length_cofferdam=0.0, max_length_cofferdam=99
         )

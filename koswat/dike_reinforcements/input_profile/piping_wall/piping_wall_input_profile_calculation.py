@@ -68,11 +68,7 @@ class PipingWallInputProfileCalculation(
         if seepage_length == 0.0:
             # No wall is needed.
             return 0.0
-        _length_piping = (
-            (seepage_length / 6.0)
-            + old_data.thickness_cover_layer
-            + 1.0
-        )
+        _length_piping = (seepage_length / 6.0) + old_data.thickness_cover_layer + 1.0
         return round(
             min(
                 max(
