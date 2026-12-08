@@ -225,9 +225,7 @@ class TestKoswatRunSettingsImporter:
         assert general_settings.dike_profile_section.ground_price_unbuilt == 9.22
         assert general_settings.dike_profile_section.ground_price_waterside == 50.0
         assert general_settings.dike_profile_section.factor_settlement == 1.2
-        assert general_settings.dike_profile_section.pleistocene == -5.06
-        assert general_settings.dike_profile_section.aquifer == -2.06
-        assert general_settings.dike_profile_section.thickness_cover_layer == 3.0
+        assert general_settings.dike_profile_section.thickness_cover_layer == 4.88
         assert general_settings.dike_profile_section.thickness_grass_layer == 0.3
         assert general_settings.dike_profile_section.thickness_clay_layer == 0.5
 

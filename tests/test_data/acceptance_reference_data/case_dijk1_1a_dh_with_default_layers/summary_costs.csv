@@ -1,7 +1,7 @@
 Profile type;Grondmaatregel binnendijks;Grondmaatregel buitendijks;Verticale piping oplossing;Kwelscherm;Stabiliteitswand teen;Stabiliteitswand kruin;Kistdam
 Strategy reinforcement order;-1;-1;-1;-1;-1;-1;-1
-Cost per km (Euro/km);561421.9;779337.37;1252641.9;1065421.9;1857210.96;4858516.04;8807478.3
-Cost per km incl surtax (Euro/km);1369115.54;2081221.64;3195186.52;2080763.54;5357936.74;14097737.13;28686728.81
+Cost per km (Euro/km);561421.9;779337.37;1252641.9;1065421.9;6442539.48;10823049.68;17113018.7
+Cost per km incl surtax (Euro/km);1369115.54;2081221.64;3195186.52;2080763.54;18710413.39;31466459.09;56053484.43
 New grass volume (quantity):;1.08;1.1;4.08;1.08;0.02;0.02;0.02
 New grass volume (cost):;13.44;13.68;50.76;13.44;0.31;0.31;0.31
 New grass volume (cost incl surtax):;33.71;37.98;127.34;33.71;0.85;0.85;0.85
@@ -38,9 +38,9 @@ Land purchase surface polderside (cost incl surtax):;50.83;118.64;192.03;762.48;
 Land purchase surface waterside (quantity):;-0.0;0.06;-0.0;-0.0;-0.0;-0.0;0.0
 Land purchase surface waterside (cost):;-0.0;1.2;-0.0;-0.0;-0.0;-0.0;0.0
 Land purchase surface waterside (cost incl surtax):;-0.0;1.97;-0.0;-0.0;-0.0;-0.0;0.0
-Construction length (quantity):;0.0;0.0;0.0;0.0;7;12.1;12.1
-Construction length (cost):;0;0;500.0;0;1484.9;4486.21;8162.86
-Construction length (cost incl surtax):;0;0;1456.0;0.0;4324.04;13063.84;26896.62
+Construction length (quantity):;0.0;0.0;0.0;0.0;19.2;24.3;24.3
+Construction length (cost):;0;0;500.0;0;6070.23;10450.74;16468.4
+Construction length (cost incl surtax):;0;0;1456.0;0.0;17676.51;30432.56;54263.38
 Total measure meters;0;0;0;0;0;0;0
 Total measure cost;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0
 Total measure cost incl surtax;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0

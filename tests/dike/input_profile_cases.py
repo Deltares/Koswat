@@ -18,9 +18,7 @@ default_case = KoswatInputProfileBase.from_dict(
         ground_price_unbuilt=10,
         ground_price_waterside=20,
         factor_settlement=1.2,
-        pleistocene=-5,
-        aquifer=-2,
-        top_level_thickness=3,
+        thickness_cover_layer=2,
     )
 )
 
