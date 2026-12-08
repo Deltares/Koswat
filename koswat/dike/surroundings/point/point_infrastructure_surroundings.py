@@ -71,6 +71,7 @@ class PointInfrastructureSurroundings(PointSurroundingsProtocol):
         Sets infrastructure for waterside
         """
         self.waterside_surroundings = self.imported_surroundings
+        self.imported_surroundings = {}
 
     def merge(self, other: PointSurroundingsProtocol) -> None:
         if not isinstance(other, PointInfrastructureSurroundings):
@@ -78,11 +79,9 @@ class PointInfrastructureSurroundings(PointSurroundingsProtocol):
                 f"Expected an instance of PointInfrastructureSurroundings, got {type(other)}"
             )
 
-        # Take over the side(s) that `other` has set (see `set_polderside` and
-        # `set_waterside`), independent of the order of merging.
         if other.polderside_surroundings:
             self.polderside_surroundings = other.polderside_surroundings
-        if other.waterside_surroundings:
+        elif other.waterside_surroundings:
             self.waterside_surroundings = other.waterside_surroundings
 
     @property

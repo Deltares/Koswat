@@ -162,7 +162,6 @@ class SurroundingsWrapperCollectionImporter(BuilderProtocol):
         ],
     ) -> KoswatSurroundingsCsvFom:
         _csv_fom = self._csv_infrastructure_file_to_fom(csv_file)
-        # Assign the side of the imported file before any merge takes place.
         if infrastructure_type.is_polderside:
             _csv_fom.set_polderside_infrastructure()
         else:
