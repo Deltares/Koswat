@@ -1,28 +1,24 @@
 # Software, installatie en gebruik
 
-De KOSWAT-software is geschreven in Python en beschikbaar via de Github omgeving van Deltares op [https://github.com/Deltares/Koswat](https://github.com/Deltares/Koswat). Voor de installatie van KOSWAT kan bijvoorbeeld de Python Package Index PyPi gebruikt worden. In onderstaande stappen wordt een zekere basiskennis van het werken met Python verondersteld. Andere manieren van installatie, bijvoorbeeld via een Docker container worden gegeven in de online documentatie via het menu aan de linkerzijde.
+De KOSWAT-software is geschreven in Python en beschikbaar via de Github omgeving van Deltares op [https://github.com/Deltares/Koswat](https://github.com/Deltares/Koswat). Voor de installatie van KOSWAT kan bijvoorbeeld de Python Package Index PyPi gebruikt worden, of er kan gebruik gemaakt worden van een Docker container. Bij de installatie en het gebruik van KOSWAT wordt een zekere basiskennis van het werken met Python verondersteld. 
 
-Start met het creëren van een Python omgeving waarin pip geïnstalleerd is.
-
-```console
-conda create -n koswat_env python==3.13 pip
-```
-
-Installeer nadat je deze omgeving hebt geactiveerd vervolgens KOSWAT. Gebruik hierbij een versie die gereleased en stabiel is, zie hiervoor het [overzicht met releases op Github](https://github.com/Deltares/Koswat/releases). Voor KOSWAT versie 2025.Q4 geldt:
-
-```console
-pip install git+https://github.com/Deltares/Koswat.git@v0.16.0
-```
-
-Check of de installatie geslaagd is met:
-
-```console
-pip show koswat
-```
+De installatie wordt beschreven in de sectie [Installation](https://deltares.github.io/Koswat/latest/installation.html) via het menu aan de linkerzijde.
 
 <a id="berekening"></a>
-Wanneer de installatie geslaagd is kan een KOSWAT-project doorgerekend worden. Dit project wordt gedefinieerd in een *.json bestand (zie het onderdeel [Definitie van een KOSWAT project](h04_projectdefinitie.md)) en kan gedraaid worden via de command line met het volgende commando:
+Wanneer de installatie geslaagd is kan een KOSWAT-project doorgerekend worden. Dit project wordt gedefinieerd in een *.json bestand (zie het onderdeel [Definitie van een KOSWAT project](h04_projectdefinitie.md)). Uitvoer van het rekenhart wordt weggeschreven in een logbestand. De analyse kan gedraaid worden via de command line met het volgende commando:
 
 ```console
 python -m koswat --input_file path\to\your\koswat.json --log_output path\to\your\output\dir
+```
+
+Een eenvoudig script in Python om de berekening te starten ziet er als volgt uit:
+
+```console
+from koswat.koswat_handler import KoswatHandler
+
+_path_json = "c:/KOSWAT_project/my_project.json"
+_path_log = "c:/KOSWAT_project"
+
+with KoswatHandler(_path_log) as _handler:
+    _handler.run_analysis(_path_json)
 ```
