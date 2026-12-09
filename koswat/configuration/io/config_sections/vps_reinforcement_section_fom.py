@@ -58,7 +58,7 @@ class VPSReinforcementSectionFom(ConfigSectionFomProtocol, KoswatVPSSettings):
             input_dict.get("opslagfactor_constructief", None)
         )
         _section.land_purchase_surtax_factor = _get_enum(
-            input_dict.get("min_lengte_kistdam", None)
+            input_dict.get("opslagfactor_grondaankoop", None)
         )
 
         def _get_float(input_val: Optional[str]) -> float:
