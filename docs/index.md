@@ -1,7 +1,8 @@
-Official documentation `read the docs` for [Koswat](https://github.com/Deltares/koswat)
+# Koswat documentation
 
-How is this documentation structure?
+Choose a language for the user documentation:
 
-- [Getting started](getting_started.md), a quick look on how to get koswat up and running without emphasizing in its domain background.
-- [Gebruikershandleiding](./gebruikershandleiding/h01_intro.md), user manual with a strong focus on Koswat's background.
-- [Reference](./reference/koswat_architecture.md), a developer reference on how Koswat is designed and its related nuances.
+- **English:** [Getting started](getting_started.md) and [user manual](user_manual.md).
+- **Nederlands:** [Installatie en gebruik](gebruikershandleiding/h03_installatie.md) en [gebruikershandleiding](gebruikershandleiding/h01_intro.md).
+
+The [developer reference](reference/koswat_architecture.md) is available in English only.
