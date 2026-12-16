@@ -6,4 +6,4 @@ De afgelopen jaren is door Deltares in opdracht van Rijkswaterstaat binnen het B
 
 In de periode 2024/2025 heeft een validatie van de KOSWAT-systematiek plaatsgevonden aan de hand van projecten die uitgevoerd (of in uitvoering) zijn bij het HWBP. Download <a href="https://www.deltares.nl/expertise/publicaties/bevindingen-uit-validatie-koswat-aan-de-hand-van-projecten-hwbp" target="_blank">hier</a> de rapportage. Op basis van de conclusies en aanbevelingen uit deze validatie is in 2026 de software en methode verder aangepast en verbeterd. Met name zijn diverse nieuwe versterkingsmaatregelen toegevoegd, waarbij ook buitendijkse ruimte in de analyses kan worden meegenomen.
 
-Deze handleiding hoort bij de release van KOSWAT die is gedaan eind 2026 (KOSWAT versie 2026.1), en beschrijft hoe deze nieuwe versie van KOSWAT gebruikt en geconfigureerd kan worden.
+Deze handleiding hoort bij de release van KOSWAT die is gedaan eind 2026 ([KOSWAT versie 2026.1](https://github.com/Deltares/Koswat/releases/tag/v0.18.0)), en beschrijft hoe deze nieuwe versie van KOSWAT gebruikt en geconfigureerd kan worden.

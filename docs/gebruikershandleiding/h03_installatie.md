@@ -11,7 +11,7 @@ Wanneer de installatie geslaagd is kan een KOSWAT-project doorgerekend worden. D
 python -m koswat --input_file path\to\your\koswat.json --log_output path\to\your\output\dir
 ```
 
-Een eenvoudig script in Python om de berekening te starten ziet er als volgt uit:
+Een eenvoudig script om direct vanuit Python de berekening te starten ziet er als volgt uit:
 
 ```console
 from koswat.koswat_handler import KoswatHandler
