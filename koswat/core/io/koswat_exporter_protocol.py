@@ -2,8 +2,8 @@
                 GNU GENERAL PUBLIC LICENSE
                   Version 3, 29 June 2007
 
-KOSWAT, from the dutch combination of words `Kosts-Wat` (what are the costs)
-Copyright (C) 2025 Stichting Deltares
+KOSWAT, from the Dutch combination of words 'Kosten van Waterkeringen' (costs of dike reinforcements)
+Copyright (C) 2026 Stichting Deltares
 
 This program is free software: you can redistribute it and/or modify
 it under the terms of the GNU General Public License as published by
