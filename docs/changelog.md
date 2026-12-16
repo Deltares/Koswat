@@ -1,3 +1,19 @@
+## v0.18.0 (2026-12-16)
+
+### Feat
+
+- #428 adjustments in the calculation of piping and stability wall length (#435)
+- #397 rework (#438)
+- #426 Implementation of factorzetting (#432)
+- #413 change waterside slope in waterside soil reinforcement calculation (#418)
+
+### Fix
+
+- #443 error in vps reinforcement settings (#444)
+- #434 merging infra fails if polderside or waterside not present (#436)
+- #392 add waterside infra to the infra strategy (#425)
+- waterside land purchase (#427)
+
 ## v0.18.0-rc0 (2026-10-20)
 
 ### Feat
