@@ -15,18 +15,17 @@ De instelling [_[dijksectie_invoer]_](h04_projectdefinitie.md#analyse) in de pro
         "binnen_berm_lengte": 0.0,
         "binnen_berm_hoogte": -0.2,
         "binnen_maaiveld": -0.2,
-        "grondaankoop_bebouwd": 176.62,
-        "grondaankoop_onbebouwd": 9.22,
-        "pleistoceen": -3.82,
-        "aquifer": -2.57,
-        "dikte_deklaag": 1.25
+        "dikte_deklaag": 2.37,
+        "grondaankoop_bebouwd": 400,
+        "factorzetting": 1.0        
     },
-    "grondmaatregel": { … },
+    "grondmaatregelbinnendijks": { … },
+    "grondmaatregelbuitendijks": { … },
     "verticalepipingoplossing": { … },
     "kwelscherm": { … },
-    "stabiliteitswand": { … },
-    "kistdam": { … },
-    "infrastructuur": { … }
+    "stabiliteitswandteen": { … },
+    "stabiliteitswandkruin": { … },
+    "kistdam": { … }
 }
 ```
 
@@ -38,12 +37,10 @@ In de json wordt allereerst onder het kopje “dijkprofiel” de aanwezige dwars
 
 _Figuur 3 Definitie dwarsdoorsnede dijkprofiel_
 
-Om de evt. benodigde (dam)wandlengtes[^10] te bepalen in constructieve versterkingen is ook de ligging van het pleistoceen en de bovenzijde van de watervoerende laag (_[aquifer]_) nodig.
+Om de evt. benodigde (dam)wandlengtes te bepalen in constructieve versterkingen is ook de dikte van de deklaag _[dikte_deklaag]_ nodig.
 
-Nb: De parameters _[factorzetting]_ en _[dikte_deklaag]_ worden nog niet gebruikt in de berekening, maar zijn op enkele plaatsen al te vinden in het voorbeeldproject. Met de eerste factor wordt later de extra benodigde volumes berekend die in een ophoging nodig zijn omdat de ondergrond zich nog gaat zetten, de tweede parameter komt in de plaats van de aquifer.
+Naast de instellingen met betrekking tot het dijkprofiel is het in deze invoerbestanden mogelijk om rekeninstellingen per dijksectie op te geven waarmee specifiek voor deze dijksectie afgeweken wordt van de default project instellingen zoals gedefinieerd in het algemene project-json voor de grondmaatregel (zoals in bovenstaand blok als voorbeeld voor de _[grondaankoop_bebouwd]_ en de _[factorzetting]_ die ook in de algemene project-json zijn gedefinieerd) en de diverse constructieve maatregelen. 
 
-Naast de instellingen met betrekking tot het dijkprofiel is het in deze invoerbestanden mogelijk om rekeninstellingen per dijksectie op te geven waarmee specifiek voor deze dijksectie afgeweken wordt van de default project instellingen zoals gedefinieerd in het algemene project-json voor de grondmaatregel en de diverse constructieve maatregelen. Wanneer deze rekeninstellingen niet worden opgegeven wordt dus uitgegaan van de default. Zo kan bijvoorbeeld opgegeven worden om op deze dijksectie nooit voor een stabiliteitswand te kiezen (“actief”: false), of te rekenen met andere laagdiktes of andere specifieke instellingen. 
+Wanneer deze rekeninstellingen niet worden opgegeven wordt dus uitgegaan van de default. Zo kan bijvoorbeeld opgegeven worden om op deze dijksectie nooit voor een stabiliteitswand te kiezen (“actief”: false), of te rekenen met andere laagdiktes of andere specifieke instellingen. 
 
-Let op: instellingen m.b.t. de toe te passen omgevingsdatabases kunnen (nog?) niet per dijksectie gevarieerd worden!
-
-[^10]: De gebruikte rekenroutines bij het bepalen van de wandlengtes gaan in 2026 op de schop.
+Let op: instellingen m.b.t. de toe te passen omgeving(databases) en infrastructuur kunnen niet per dijksectie gevarieerd worden!

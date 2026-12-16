@@ -26,27 +26,59 @@ Op basis van deze analyse in combinatie met de _“Strategy reinforcement order�
 
 Het ruimtelijk beeld wordt ook weggeschreven als shapefiles in de map _“summary_locations”_. In deze map zijn shapefiles te vinden met:
 
-- de ligging van de binnendijkteen van het oude profiel (_“summary_locations_old.shp”_)
-- de binnendijkteen van de versterkte dijk (_“summary_locations_new.shp”_)
+- de ligging van de binnen- en buitendijkteen van het oude profiel (_“summary_locations_old.shp”_)
+- de binnen- en buitendijkteen van de versterkte dijk (_“summary_locations_new.shp”_)
 - de uiteindelijk gekozen maatregeltypen uit de optimized selection (_“summary_locations_measures.shp”_)
-- de maatregeltypen uit de tussenstap “Ordered selection” (_“summary_locations_step.shp”_)
+
+De shapefiles kunnen geopend worden in een GIS-pakket om de versterkingen in de omgeving te visualiseren, zoals weergegeven in onderstaand figuur. 
+
+![shapefiles](images/figuur-shapefiles.png)
+
+Let op: wanneer in de versterking gebruik gemaakt wordt van de buitendijkse ruimte zoals in de weergegeven figuur, zal KOSWAT met name controleren of er voldoende ruimte aanwezig is voor het nieuwe profiel tussen binnen- en buitendijkse obstakels, maar zal niet exact bepalen hoeveel de as van de dijk eventueel naar buiten verschoven moet worden. In de visualisaties kan het daardoor voorkomen dat een dijk alsnog over (binnendijkse)bebouwing oid geplaatst wordt. Ook de aansluiting tussen aaneengesloten secties kan sprongen vertonen waar in praktijk uiteraard een vloeiender verloop te verwachten is.
 
 ## Infrastructuur kosten
 <a id="infrastructuurkosten"></a>
 De tabel _“summary_infrastructure_costs.csv”_ is erg uitgebreid en geeft inzicht in de opbouw van de berekende infrastructuurkosten.
 
-In de basis wordt (vanaf kolom K) per strekkende meter dijksectie voor ieder maatregeltype (grondmaatregel, kwelscherm, stabiliteitswand, etc) en voor iedere klasse weginfrastructuur (<2m, 2-4m, 4-7m, >7m en klasse onbekend) het aantal vierkante meters wegdek in de versterkingszone gerapporteerd met de bijbehorende (directe) kosten. Daarbij wordt nog onderscheid gemaakt in infrastructuur op de kruin van de dijk (zone A) en infrastructuur daarbuiten (zone B). Dit omdat met deze verschillende zones in de kostenberekening anders omgegaan wordt, zie [Infrastructuur](h04_projectdefinitie.md#infrastructuur).
+In de basis wordt (vanaf kolom K) per strekkende meter dijksectie voor ieder maatregeltype (grondmaatregel, kwelscherm, stabiliteitswand, etc) en voor iedere klasse weginfrastructuur (<2m, 2-4m, 4-7m, >7m en klasse onbekend) het aantal vierkante meters wegdek in de versterkingszone gerapporteerd met de bijbehorende (directe) kosten. Daarbij wordt nog onderscheid gemaakt in infrastructuur aan buitendijkse zijde (zone A), op de kruin van de dijk (zone B) en infrastructuur daarbuiten (zone C). Dit omdat met deze verschillende zones in de kostenberekening anders omgegaan wordt, zie [Infrastructuur](h04_projectdefinitie.md#infrastructuur).
 
-In kolommen F t/m J worden per maatregeltype de kosten over de verschillende infrastructuurklasse bij elkaar opgeteld. In Kolom D wordt de uiteindelijk gekozen maatregel weergegeven (zie [Ruimtelijk beeld](#ruimtelijkbeeld)) met in kolom E de bijbehorende uiteindelijke infrastructuurkosten. Deze komt overeen met de totale infrastructuurkosten in de tabel _“summary_costs.csv”_.
+In kolommen F t/m L worden voor de 7 maatregeltypen de kosten over de verschillende infrastructuurklasses bij elkaar opgeteld. In Kolom D wordt de uiteindelijk gekozen maatregel weergegeven (zie [Ruimtelijk beeld](#ruimtelijkbeeld)) met in kolom E de bijbehorende uiteindelijke infrastructuurkosten. Deze komt overeen met de totale infrastructuurkosten in de tabel _“summary_costs.csv”_.
 
 ## Afbeeldingen en mappen per versterkingsmaatregel
 
-De afbeeldingen (*.png) in deze map laten de geschematiseerde dwarsdoorsnede van alle verschillende versterkingsmaatregelen zien, met de verschillende lagen waaruit de dijk is opgebouwd. In de bijbehorende mappen zitten daarnaast meer afbeeldingen met daarin de verschillende lagen gearceerd op basis waarvan de volumeberekeningen zijn uitgevoerd. Dit sluit aan bij de versterkingssystematiek die is geschetst in [Grondwerk](h10_sskmethodiek.md#grondwerk). De uitgevoerde afbeeldingen dienen allemaal ter visuele controle van de doorgerekende maatregelen.
+De afbeeldingen (*.png) in deze map laten de geschematiseerde dwarsdoorsnede van alle verschillende versterkingsmaatregelen zien, met de verschillende lagen waaruit de dijk is opgebouwd. In de onderliggende mappen zitten daarnaast meer afbeeldingen met daarin de verschillende lagen gearceerd op basis waarvan de volumeberekeningen zijn uitgevoerd. Dit sluit aan bij de versterkingssystematiek die is geschetst in [Grondwerk](h10_sskmethodiek.md#grondwerk). De uitgevoerde afbeeldingen dienen allemaal met name ter visuele controle van de doorgerekende maatregelen, de export van deze bestanden kan in de project-json aan of uit worden gezet.
 
-| _Stap 1. Verwijderen oude grasbekleding_ | _Stap 2. Verwijderen oude kleilaag_ |
-| --- | --- |
-| ![Stap 1](images/stap-1-verwijderen-oude-grasbekleding.png) | ![Stap 2](images/stap-2-verwijderen-oude-kleilaag.png) |
-| **_Stap 3. Aanvullen kernmateriaal_** | **_Stap 4. Aanleg nieuwe kleilaag_** |
-| ![Stap 3](images/stap-3-aanvullen-kernmateriaal.png) | ![Stap 4](images/stap-4-aanleg-nieuwe-kleilaag.png) |
-| **_Stap 5. Aanleg nieuwe grasbekleding_** | **_Versterkingsmaatregel overzicht_** |
-| ![Stap 5](images/stap-5-aanleg-nieuwe-grasbekleding.png) | ![Versterkingsmaatregel overzicht](images/versterkingsmaatregel-overzicht.png) |
+<table style="table-layout: fixed; width: 100%;">
+  <colgroup>
+    <col style="width: 50%;">
+    <col style="width: 50%;">
+  </colgroup>
+  <thead>
+    <tr>
+      <th><em>Stap 1. Verwijderen oude grasbekleding</em></th>
+      <th><em>Stap 2. Verwijderen oude kleilaag</em></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><img src="images/stap-1-verwijderen-oude-grasbekleding.png" alt="Stap 1" style="width: 100%; height: auto;"></td>
+      <td><img src="images/stap-2-verwijderen-oude-kleilaag.png" alt="Stap 2" style="width: 100%; height: auto;"></td>
+    </tr>
+    <tr>
+      <td><strong><em>Stap 3. Aanvullen kernmateriaal</em></strong></td>
+      <td><strong><em>Stap 4. Aanleg nieuwe kleilaag</em></strong></td>
+    </tr>
+    <tr>
+      <td><img src="images/stap-3-aanvullen-kernmateriaal.png" alt="Stap 3" style="width: 100%; height: auto;"></td>
+      <td><img src="images/stap-4-aanleg-nieuwe-kleilaag.png" alt="Stap 4" style="width: 100%; height: auto;"></td>
+    </tr>
+    <tr>
+      <td><strong><em>Stap 5. Aanleg nieuwe grasbekleding</em></strong></td>
+      <td><strong><em>Versterkingsmaatregel overzicht</em></strong></td>
+    </tr>
+    <tr>
+      <td><img src="images/stap-5-aanleg-nieuwe-grasbekleding.png" alt="Stap 5" style="width: 100%; height: auto;"></td>
+      <td><img src="images/versterkingsmaatregel-overzicht.png" alt="Versterkingsmaatregel overzicht" style="width: 100%; height: auto;"></td>
+    </tr>
+  </tbody>
+</table>

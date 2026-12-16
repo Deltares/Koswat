@@ -18,13 +18,19 @@
 
 #### Requirements
 
-Ensure you have a valid python environment with pip. If you are using conda you can do so with the following command:
+Ensure you have a valid python environment with pip. If you are using conda you can create one with the following command from a conda prompt (eg. Anaconda, Miniconda or Miniforge Prompt):
 
 ```console
 conda create -n koswat_env python==3.13 pip
 ```
 !!! note
     At the time of writing of this document koswat is supported for `python>=3.11,<3.14`.
+
+Activate your new environment with:
+
+```console
+conda activate koswat_env
+```
 
 ### Pypi Installation
 

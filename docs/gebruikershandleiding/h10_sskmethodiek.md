@@ -72,7 +72,7 @@ KOSWAT berekent enkel investeringskosten. Het bepalen van bijvoorbeeld investeri
 
 ## Grondwerk
 <a id="grondwerk"></a>
-Om in KOSWAT een berekening van de Benoemde Directe Bouwkosten (BDBK) van het grondwerk te kunnen maken orden hoeveelheden vermenigvuldigd met eenheidsprijzen. Deze paragraaf beschrijft welke hoeveelheden er aan de orde zijn in het geval van een versterking in grond. Het gaat hier om eenheidskosten per strekkende meter dijkversterking.
+Om in KOSWAT een berekening van de Benoemde Directe Bouwkosten (BDBK) van het grondwerk te kunnen maken worden hoeveelheden vermenigvuldigd met eenheidsprijzen. Deze paragraaf beschrijft welke hoeveelheden er aan de orde zijn in het geval van een versterking in grond. Het gaat hier om eenheidskosten per strekkende meter dijkversterking.
 
 In KOSWAT wordt ervan uit gegaan dat een dijk uit drie afzonderlijke lagen bestaat. Het profiel is afgewerkt met een bekledingslaag van gras met daaronder een waterdichte kleilaag. De resterende kern van de dijk is opgebouwd uit een zandlichaam. In principe worden de hoeveelheden gevonden door het huidige aanwezige profiel af te trekken van het nieuw ontworpen profiel. Echter, in de versterking wordt verschillend met de diverse lagen omgegaan.
 
@@ -92,9 +92,9 @@ _Figuur 6 Volumeberekeningen van grondwerk_
 
 De volgende hoeveelheden worden in de berekening bepaald. Deze dienen als input voor de kostenberekening van het grondwerk.
 
-- Hoeveelheid aanvoeren en verwerken teelaarde (toplaag)
-- Hoeveelheid aanvoeren en verwerken klei (afdeklaag)
-- Hoeveelheid aanvoeren en verwerken kernmateriaal (zand)
+- Hoeveelheid aan te voeren en te verwerken teelaarde (toplaag)
+- Hoeveelheid aan te voeren en te verwerken klei (afdeklaag)
+- Hoeveelheid aan te voeren en te verwerken kernmateriaal (zand)
 - Hoeveelheid als toplaag in profiel te verwerken
 - Hoeveelheid als kernmateriaal in profiel te verwerken
 - Hoeveelheid af te voeren overtollig materiaal
@@ -122,11 +122,11 @@ De hoeveelheden die zijn bepaald worden volgens de SSK-systematiek vermenigvuldi
 
 ## Constructieve oplossingen
 <a id="constructief"></a>
-Op plaatsen waar geen ruimte is voor een dijkversterkingsmaatregel in grond, kiest KOSWAT voor de goedkoopste constructieve oplossing die wel in de beschikbare ruimte past. Op plekken waar bebouwing in het bestaande dijklichaam zit, kiest KOSWAT vooralsnog voor een kistdam. Deze afwegingssystematiek wordt in 2026 aangepast, alsmede de berekende dimensies van damwanden e.d.
+Op plaatsen waar geen ruimte is voor een dijkversterkingsmaatregel in grond, kiest KOSWAT voor de goedkoopste constructieve oplossing die wel in de beschikbare ruimte past. Hierbij kan de buitendijkse aanwezige ruimte worden meegenomen. Op plekken waar de dijk ingeklemd ligt tussen binnen- en buitendijkse bebouwing of andere obstakels zal KOSWAT uiteindelijk kiezen voor een kistdam.
 
 KOSWAT heeft de beschikking over verschillende constructieve maatregelen die altijd een combinatie zijn van de aanpassing van het dijkprofiel in grond, met daarbij de toevoeging van een constructief element. Voor bepalen van de BDBK van het grondwerk wordt dezelfde systematiek toegepast als voor een versterking in grond, zie [Grondwerk](#grondwerk). Wel worden hierbij andere opslagfactoren gehanteerd, samenhangend met de moeilijkheidsgraad van het werk (constructieve oplossingen vinden per definitie plaats in gebieden met minder ruimte, dus zijn lastiger uit te voeren).
 
-Voor de BDBK van het constructieve deel (de wand zelf) worden (samengestelde) eenheidskostencurves gebruikt. Achter elke constructieve maatregel zit een gefitte kostencurve die afhankelijk is van de wandlengte van de constructie. Ze zijn bepaald door bij een aantal discrete wandlengtes de kosten te bepalen, en hierdoor vervolgens de curves te fitten. Zo is er een curve voor een cement-bentonietwand, een damwand, een diepwand, etc. Deze curves zijn onderbouwd door RWS-GPO, en bevatten naast de materiaalkosten ook de kosten van uitvoering. De wiskundige beschrijving van de samengestelde eenheidskostenfunctie is als volgt:
+Voor de BDBK van het constructieve deel (de wand zelf) worden (samengestelde) eenheidskostencurves gebruikt. Achter elke constructieve maatregel zit een gefitte kostencurve die afhankelijk is van de wandlengte van de constructie. Ze zijn bepaald door bij een aantal discrete wandlengtes de kosten te bepalen, en hierdoor vervolgens de curves te fitten. Zo is er een curve voor een cement-bentonietwand, een damwand, een diepwand, etc. De onderliggende ramingen zijn onderbouwd door RWS-GPO, en bevatten naast de materiaalkosten ook de kosten van uitvoering. De wiskundige beschrijving van de samengestelde eenheidskostenfunctie is als volgt:
 
 ```text
 f(x) = cx² + dx + z + fxᵍ
@@ -140,10 +140,10 @@ waarbij x de wandlengte is, en c, d, f, g en z een serie constanten. Voor versch
 "kostendamwandonverankerd": { "c": 10.19, "d": 144.98, "z": 113.61, "f": 0, "g": 0 },
 "kostendamwandverankerd": { "c": 10.19, "d": 164.94, "z": 1430.12, "f": 0, "g": 0 },
 "kostendiepwand": { "c": 0, "d": 0, "z": 0, "f": 308.26, "g": 1.205 },
-"kostenkistdam": { "c": 0, "d": 746.37, "z": -81.79, "f": 0, "g": 0 },
+"kostenkistdam": { "c": 0, "d": 746.37, "z": -81.79, "f": 0, "g": 0 }
 ```
 
-# Infrastructuur
+## Infrastructuur
 <a id="infrastructuur"></a>
 Infrastructuur in de versterkingszone stelt in principe geen grens aan de beschikbare ruimte, maar wordt vervangen (verwijderd en opnieuw aangebracht) of hersteld (enkel kosten van opnieuw aanleggen worden gerekend). De gehanteerde eenheidsprijzen zijn als volgt:
 
