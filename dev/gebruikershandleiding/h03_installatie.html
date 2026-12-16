@@ -129,19 +129,20 @@
             <div class="section" itemprop="articleBody">
               
                 <h1 id="software-installatie-en-gebruik">Software, installatie en gebruik<a class="headerlink" href="#software-installatie-en-gebruik" title="Permanent link">&para;</a></h1>
-<p>De KOSWAT-software is geschreven in Python en beschikbaar via de Github omgeving van Deltares op <a href="https://github.com/Deltares/Koswat">https://github.com/Deltares/Koswat</a>. Voor de installatie van KOSWAT kan bijvoorbeeld de Python Package Index PyPi gebruikt worden. In onderstaande stappen wordt een zekere basiskennis van het werken met Python verondersteld. Andere manieren van installatie, bijvoorbeeld via een Docker container worden gegeven in de online documentatie via het menu aan de linkerzijde.</p>
-<p>Start met het creëren van een Python omgeving waarin pip geïnstalleerd is.</p>
-<div class="highlight"><pre><span></span><code><span class="go">conda create -n koswat_env python==3.13 pip</span>
-</code></pre></div>
-<p>Installeer nadat je deze omgeving hebt geactiveerd vervolgens KOSWAT. Gebruik hierbij een versie die gereleased en stabiel is, zie hiervoor het <a href="https://github.com/Deltares/Koswat/releases">overzicht met releases op Github</a>. Voor KOSWAT versie 2025.Q4 geldt:</p>
-<div class="highlight"><pre><span></span><code><span class="go">pip install git+https://github.com/Deltares/Koswat.git@v0.16.0</span>
-</code></pre></div>
-<p>Check of de installatie geslaagd is met:</p>
-<div class="highlight"><pre><span></span><code><span class="go">pip show koswat</span>
-</code></pre></div>
+<p>De KOSWAT-software is geschreven in Python en beschikbaar via de Github omgeving van Deltares op <a href="https://github.com/Deltares/Koswat">https://github.com/Deltares/Koswat</a>. Voor de installatie van KOSWAT kan bijvoorbeeld de Python Package Index PyPi gebruikt worden, of er kan gebruik gemaakt worden van een Docker container. Bij de installatie en het gebruik van KOSWAT wordt een zekere basiskennis van het werken met Python verondersteld. </p>
+<p>De installatie wordt beschreven in de sectie <a href="https://deltares.github.io/Koswat/latest/installation.html">Installation</a> via het menu aan de linkerzijde.</p>
 <p><a id="berekening"></a>
-Wanneer de installatie geslaagd is kan een KOSWAT-project doorgerekend worden. Dit project wordt gedefinieerd in een *.json bestand (zie het onderdeel <a href="h04_projectdefinitie.html">Definitie van een KOSWAT project</a>) en kan gedraaid worden via de command line met het volgende commando:</p>
+Wanneer de installatie geslaagd is kan een KOSWAT-project doorgerekend worden. Dit project wordt gedefinieerd in een *.json bestand (zie het onderdeel <a href="h04_projectdefinitie.html">Definitie van een KOSWAT project</a>). Uitvoer van het rekenhart wordt weggeschreven in een logbestand. De analyse kan gedraaid worden via de command line met het volgende commando:</p>
 <div class="highlight"><pre><span></span><code><span class="go">python -m koswat --input_file path\to\your\koswat.json --log_output path\to\your\output\dir</span>
+</code></pre></div>
+<p>Een eenvoudig script om direct vanuit Python de berekening te starten ziet er als volgt uit:</p>
+<div class="highlight"><pre><span></span><code><span class="go">from koswat.koswat_handler import KoswatHandler</span>
+
+<span class="go">_path_json = &quot;c:/KOSWAT_project/my_project.json&quot;</span>
+<span class="go">_path_log = &quot;c:/KOSWAT_project&quot;</span>
+
+<span class="go">with KoswatHandler(_path_log) as _handler:</span>
+<span class="go">    _handler.run_analysis(_path_json)</span>
 </code></pre></div>
               
             </div>

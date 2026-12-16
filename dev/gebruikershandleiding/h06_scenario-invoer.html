@@ -129,7 +129,7 @@
             <div class="section" itemprop="articleBody">
               
                 <h1 id="scenario-invoer">Scenario invoer<a class="headerlink" href="#scenario-invoer" title="Permanent link">&para;</a></h1>
-<p>Om de versterkingen van de dijksecties te definiëren wordt gewerkt met scenario’s. De versterkingsopgave wordt niet door KOSWAT zelf bepaald, maar dient te worden opgegeven door de gebruiker of deze volgt uit andere tools (bijvoorbeeld OKADER). De instelling <a href="h04_projectdefinitie.html#analyse"><em>[scenario_invoer]</em></a> in de project-json verwijst naar een map waarin de scenariobestanden per dijksectie zijn opgeslagen in afzonderlijke json-files, wederom met een naam die overeenkomt met de unieke dijksectienaam, dus {dijksectie}.json. In een bestand kunnen per dijksectie één of meerdere scenario’s worden gedefinieerd als volgt:</p>
+<p>Om de versterkingen van de dijksecties te definiëren wordt gewerkt met een of meerdere verschillende versterkingsscenario’s. De versterkingsopgave wordt niet door KOSWAT zelf bepaald, maar dient te worden opgegeven door de gebruiker of deze volgt uit andere tools (bijvoorbeeld OKADER). De instelling <a href="h04_projectdefinitie.html#analyse"><em>[scenario_invoer]</em></a> in de project-json verwijst naar een map waarin de scenariobestanden per dijksectie zijn opgeslagen in afzonderlijke json-files, wederom met een naam die overeenkomt met de unieke dijksectienaam, dus {dijksectie}.json. In een bestand kunnen per dijksectie één of meerdere scenario’s worden gedefinieerd als volgt:</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
 <span class="w">    </span><span class="nt">&quot;scenario_1&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">        </span><span class="nt">&quot;dh&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">0.5</span><span class="p">,</span>
@@ -140,12 +140,12 @@
 <span class="w">        </span><span class="nt">&quot;dh&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
 <span class="w">        </span><span class="nt">&quot;ds&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">9</span><span class="p">,</span>
 <span class="w">        </span><span class="nt">&quot;dp&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">25</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;Buitentalud&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;Kruinbreedte&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span>
+<span class="w">        </span><span class="nt">&quot;buitentalud&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">&quot;kruinbreedte&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
-<p>Per scenario geven we in ieder geval (verplicht) de opgave ten aanzien van hoogte <em>[dh]</em>, en de benodigde toename van de dijkbasis ten aanzien van macrostabiliteit <em>[ds]</em> en piping <em>[dp]</em> op, zie ook <a href="h02_methode.html#figuur-1">Figuur 1</a>. Optioneel kan hierbij ook een nieuwe helling van het buitentalud <em>[buitentalud]</em> (in cotangens, dus 1:x) worden opgegeven (in het geval van een buitentaludverflauwing) en een aanpassing van de breedte van de dijkkruin <em>[kruinbreedte]</em> (in m).</p>
+<p>Per scenario geven we in ieder geval (verplicht) de opgave ten aanzien van hoogte <em>[dh]</em>, en de benodigde toename van de dijkbasis ten aanzien van macrostabiliteit <em>[ds]</em> en piping <em>[dp]</em> op in meters (m), zie ook <a href="h02_methode.html#figuur-1">Figuur 1</a>. Optioneel kan hierbij ook een nieuwe helling van het buitentalud <em>[buitentalud]</em> (in cotangens, dus 1:x) worden opgegeven (in het geval van een buitentaludverflauwing) en een aanpassing van de breedte van de dijkkruin <em>[kruinbreedte]</em> (in m).</p>
               
             </div>
           </div><footer>

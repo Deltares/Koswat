@@ -129,16 +129,16 @@
             <div class="section" itemprop="articleBody">
               
                 <h1 id="omgevingsdatabases">Omgevingsdatabases<a class="headerlink" href="#omgevingsdatabases" title="Permanent link">&para;</a></h1>
-<p>KOSWAT gebruikt in z’n analyses een aantal omgevingsdatabases om de ligging van obstructies en infrastructuur in de invloedzone van de versterking te beschrijven, om aan de hand daarvan keuzes voor de versterkingsmaatregelen te kunnen maken in de beschikbare ruimte. Het maken van deze omgevingsanalyses is bewerkelijk, en zou in iedere KOSWAT berekening veel rekentijd vragen om dat on-the-fly te doen, vandaar dat ervoor is gekozen om deze databases voor bebouwing, spoorwegen en waterpartijen op voorhand op te stellen voor alle normtrajecten in Nederland.</p>
-<p>Bij het opstellen van databases is uitgegaan van de ligging van de dijktrajecten volgens het Nationaal Basisbestand Primaire Waterkeringen NBPW[^11]. Om de databases op te kunnen stellen zijn hierop een aantal bewerkingen uitgevoerd. Zo moeten trajecten bestaan uit zgn. single-line strings (ofwel ononderbroken lijnstukken), trajecten die uit meerdere afzonderlijke delen bestaan worden opgesplitst en krijgen een subtrajectcode eindigend op -A, -B, -C etc. Voor KOSWAT zijn enkel categorie A keringen van belang (dijkringen, geen verbindende keringen). Belangrijkste is dat ieder lijnsegment de juiste <u>richting</u> moet hebben, namelijk ten opzichte van het beschermde gebied met de klok mee. Op deze manier is rechts van de lijn altijd de binnendijkse kant, links is altijd buitendijks.</p>
+<p>KOSWAT gebruikt in z’n analyses een aantal omgevingsdatabases om de ligging van obstructies en infrastructuur in de invloedzone van de versterking te beschrijven, om aan de hand daarvan keuzes voor de versterkingsmaatregelen te kunnen maken in de beschikbare ruimte. Het maken van deze omgevingsanalyses is bewerkelijk, en zou in iedere KOSWAT berekening veel rekentijd vragen om dat on-the-fly (en steeds in iedere berekening opnieuw) te doen, vandaar dat ervoor is gekozen om deze databases voor bebouwing, spoorwegen en waterpartijen op voorhand op te stellen voor alle normtrajecten in Nederland.</p>
+<p>Bij het opstellen van databases is uitgegaan van de ligging van de dijktrajecten volgens het Nationaal Basisbestand Primaire Waterkeringen NBPW<sup id="fnref:8"><a class="footnote-ref" href="#fn:8">1</a></sup>. Om de databases op te kunnen stellen zijn hierop een aantal bewerkingen uitgevoerd. Zo moeten trajecten bestaan uit zgn. single-line strings (ofwel ononderbroken lijnstukken), trajecten die uit meerdere afzonderlijke delen bestaan worden opgesplitst en krijgen een subtrajectcode eindigend op -A, -B, -C etc. Voor KOSWAT zijn enkel categorie A keringen van belang (dijkringen, geen verbindende keringen). Belangrijkste is dat ieder lijnsegment de juiste <u>richting</u> moet hebben, namelijk ten opzichte van het beschermde gebied met de klok mee. Op deze manier is rechts van de lijn altijd de binnendijkse kant, links is altijd buitendijks.</p>
 <p><a id="figuur-7"></a></p>
 <p><img alt="Figuur 7" src="images/figuur7.png" /></p>
 <p><em>Richting van lijnelementen in NBPW</em></p>
-<p>Vooralsnog zijn voor ieder dijktraject omgevingsdatabases met obstructies opgesteld voor bebouwing, spoorwegen en water in de versterkingszone. In de project-json wordt verwezen naar de locatie van de databases op de schijf. Binnen deze map zijn submappen voor ieder dijktraject te vinden, bestanden aldaar moeten voldoen aan de naamgeving zoals weergegeven in <a href="#figuur-4">Figuur 4</a>. Wanneer bijvoorbeeld een extra omgevingstype <em>“natura2000”</em> wordt toegevoegd in de analyses (zie de <a href="h04_projectdefinitie.html">rekeninstelling mbt de omgeving</a>) dient in deze map een bestand geplaatst te worden met de naam <em>“T_10_1_natura2000.csv”</em>.</p>
+<p>Vooralsnog zijn voor ieder dijktraject omgevingsdatabases met obstructies opgesteld voor bebouwing, spoorwegen en water in de versterkingszone. In de project-json wordt verwezen naar de locatie van de databases op de schijf. Binnen deze map zijn submappen voor ieder dijktraject te vinden, bestanden aldaar moeten voldoen aan de naamgeving zoals weergegeven in <a href="#figuur-4">Figuur 4</a>. Wanneer bijvoorbeeld een extra omgevingstype <em>“natura2000”</em> wordt toegevoegd in de analyses (zie de <a href="h04_projectdefinitie.html#omgeving">rekeninstelling mbt de omgeving</a>) dient in deze map een bestand geplaatst te worden met de naam <em>“T_10_1_natura2000.csv”</em>.</p>
 <p><a id="figuur-4"></a></p>
 <p><img alt="Figuur 4" src="images/figuur4.png" /></p>
-<p><em>Figuur 4 Folderstructuur omgevingsdatabases</em></p>
-<p>Voor het produceren van omgevingsdatabases zijn scripts in Python beschikbaar, waarmee databases gemaakt kunnen worden op basis van de ligging van de keringen in het (bewerkte) NBPW en polygonen met obstructies in de versterkingszone. In het script worden allereerst op iedere meter punten gezet op de dijklijn, vervolgens wordt aan binnen- en buitendijkse zijde loodrecht op de dijklijn gekeken (in een zone van 500 meter) óf en zo ja, op welke afstand hier een obstructie wordt gevonden, zoals weergeven in <a href="#figuur-5">Figuur 5</a>.</p>
+<p><em>Folderstructuur omgevingsdatabases</em></p>
+<p>Voor het produceren van omgevingsdatabases zijn scripts in Python beschikbaar, waarmee databases gemaakt kunnen worden op basis van de ligging van de keringen in het (bewerkte) NBPW en polygonen met obstructies in de versterkingszone. Deze zijn beschikbaar via de <a href="https://fbwvl.stackstorage.com/s/93YBaSPztAr68Pl/en/files/6120">RWS Stack</a>. In het script worden allereerst op iedere meter punten gezet op de dijklijn, vervolgens wordt aan binnen- en buitendijkse zijde loodrecht op de dijklijn gekeken (in een zone van 500 meter) óf en zo ja, op welke afstand hier een obstructie wordt gevonden, zoals weergeven in <a href="#figuur-5">Figuur 5</a>.</p>
 <p><a id="figuur-5"></a></p>
 <p><img alt="Figuur 5" src="images/figuur5.png" /></p>
 <p><em>Visualisatie omgevingsdatabases bebouwing</em></p>
@@ -157,7 +157,7 @@ A;199195.39;515700.19;339;500;-76.0;104.0
 A;199196.36;515700.43;339;500;-76.0;104.0
 etc
 </code></pre></div>
-<p>Voor weginfrastructuur zijn eveneens databases beschikbaar, waarvoor eveneens een Python script is ontwikkeld om de databases op te stellen. De databases zijn ingedeeld naar wegklasse (&lt;2m, 2-4m, 4-7m, &gt;7m en onbekend)[^12]. Hierbij is echter niet enkel de minimale afstand tot een weg relevant, maar willen we voor iedere zone naast de dijk weten hoeveel er van die weg ligt. Databases krijgen hiermee een iets afwijkend format, met in de kolommen in iedere zone het aantal strekkende meters van de betreffende weg. Ieder wegsegment wordt hierbij slechts eenmaal (aan het dichtstbijzijnde) meter-punt toebedeeld, dit is relevant wanneer er bijvoorbeeld bochten in het dijktraject zitten. De breedte van de zones is vastgelegd middels de header van het bestand, in dit geval is gewerkt in stappen van 5 meter, dit had echter ook 1 meter kunnen zijn (levert grotere bestanden). De inventarisatie loopt veelal tot 200 meter binnen- en buitendijks.</p>
+<p>Voor weginfrastructuur zijn eveneens databases beschikbaar, waarvoor eveneens een Python script is ontwikkeld om de databases op te stellen. Binnen- en buitendijkse infrastructuuur is vastgelegd in afzonderlijke databases. De databases zijn ingedeeld naar wegklasse (&lt;2m, 2-4m, 4-7m, &gt;7m en onbekend)<sup id="fnref:9"><a class="footnote-ref" href="#fn:9">2</a></sup>. Hierbij is echter niet enkel de minimale afstand tot een weg relevant, maar willen we voor iedere zone naast de dijk weten hoeveel er van die weg ligt. Databases krijgen hiermee een iets afwijkend format, met in de kolommen in iedere zone het aantal strekkende meters van de betreffende weg. Ieder wegsegment wordt hierbij slechts eenmaal (aan het dichtstbijzijnde) meter-punt toebedeeld, dit is relevant wanneer er bijvoorbeeld bochten in het dijktraject zitten. De breedte van de zones is vastgelegd middels de header van het bestand, in dit geval is gewerkt in stappen van 5 meter, dit had echter ook 1 meter kunnen zijn (levert grotere bestanden). De kolom afst_5m staat in dit geval voor de infrastructuur die wordt aangetroffen in de zone tussen 0 en 5 m loodrecht op de dijkinglijn. De inventarisatie loopt veelal tot 200 meter binnen- en buitendijks.</p>
 <div class="highlight"><pre><span></span><code>Sectie;Xcoord;Ycoord;afst_5m;afst_10m;afst_15m;afst_20m;afst_25m;etc
 A;199202.19;515701.88;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;etc
 A;199203.16;515702.12;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;etc
@@ -176,8 +176,17 @@ A;199210.82;515707.34;1;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;etc
 A;199210.56;515708.30;1;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;etc
 etc
 </code></pre></div>
-<p>[^11]: Bij de eerste oplevering van KOSWAT is uitgegaan van de shapefile NBPW gedownload via Waterveiligheidsportaal / Nationaal Georegister dd. 3 maart 2025.
-[^12]: Deze klasseindeling sluit niet meer aan op het Nationaal Wegen Bestand en wordt in 2026 heroverwogen.</p>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:8">
+<p>Bij de eerste oplevering van KOSWAT is uitgegaan van de shapefile NBPW gedownload via Waterveiligheidsportaal / Nationaal Georegister dd. 3 maart 2025.&#160;<a class="footnote-backref" href="#fnref:8" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+</li>
+<li id="fn:9">
+<p>Deze klasseindeling sluit niet meer aan op het Nationaal Wegen Bestand. Vooralsnog zijn nieuwe wegen in KOSWAT databases gekoppeld onder oude classificering.&#160;<a class="footnote-backref" href="#fnref:9" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+</li>
+</ol>
+</div>
               
             </div>
           </div><footer>

@@ -189,13 +189,16 @@
 <p>The following installation steps are written based on a Windows environment. When using other systems (which should be possible) it might be required to use different commands. However, the fundamental of the installation steps should remain the same. This meaning, no additional packages or libraries should be required. If problems would arose during your installation, please contact the maintainers of the tool.</p>
 </div>
 <h4 id="requirements">Requirements<a class="headerlink" href="#requirements" title="Permanent link">&para;</a></h4>
-<p>Ensure you have a valid python environment with pip. If you are using conda you can do so with the following command:</p>
+<p>Ensure you have a valid python environment with pip. If you are using conda you can create one with the following command from a conda prompt (eg. Anaconda, Miniconda or Miniforge Prompt):</p>
 <div class="highlight"><pre><span></span><code><span class="go">conda create -n koswat_env python==3.13 pip</span>
 </code></pre></div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>At the time of writing of this document koswat is supported for <code>python&gt;=3.11,&lt;3.14</code>.</p>
 </div>
+<p>Activate your new environment with:</p>
+<div class="highlight"><pre><span></span><code><span class="go">conda activate koswat_env</span>
+</code></pre></div>
 <h3 id="pypi-installation">Pypi Installation<a class="headerlink" href="#pypi-installation" title="Permanent link">&para;</a></h3>
 <p>Koswat is published at <a href="https://pypi.org/">Pypi</a>, you can decide to install a concrete version or the latest available from <a href="https://pypi.org/project/koswat/#history">Pypi</a>:</p>
 <ol>

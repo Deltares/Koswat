@@ -142,29 +142,27 @@
 <span class="w">        </span><span class="nt">&quot;binnen_berm_lengte&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span>
 <span class="w">        </span><span class="nt">&quot;binnen_berm_hoogte&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">-0.2</span><span class="p">,</span>
 <span class="w">        </span><span class="nt">&quot;binnen_maaiveld&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">-0.2</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;grondaankoop_bebouwd&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">176.62</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;grondaankoop_onbebouwd&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">9.22</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;pleistoceen&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">-3.82</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;aquifer&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">-2.57</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">&quot;dikte_deklaag&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">1.25</span>
+<span class="w">        </span><span class="nt">&quot;dikte_deklaag&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">2.37</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">&quot;grondaankoop_bebouwd&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">400</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">&quot;factorzetting&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">1.0</span><span class="w">        </span>
 <span class="w">    </span><span class="p">},</span>
-<span class="w">    </span><span class="nt">&quot;grondmaatregel&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="err">…</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">&quot;grondmaatregelbinnendijks&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="err">…</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">&quot;grondmaatregelbuitendijks&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="err">…</span><span class="w"> </span><span class="p">},</span>
 <span class="w">    </span><span class="nt">&quot;verticalepipingoplossing&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="err">…</span><span class="w"> </span><span class="p">},</span>
 <span class="w">    </span><span class="nt">&quot;kwelscherm&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="err">…</span><span class="w"> </span><span class="p">},</span>
-<span class="w">    </span><span class="nt">&quot;stabiliteitswand&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="err">…</span><span class="w"> </span><span class="p">},</span>
-<span class="w">    </span><span class="nt">&quot;kistdam&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="err">…</span><span class="w"> </span><span class="p">},</span>
-<span class="w">    </span><span class="nt">&quot;infrastructuur&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="err">…</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="nt">&quot;stabiliteitswandteen&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="err">…</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">&quot;stabiliteitswandkruin&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="err">…</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">&quot;kistdam&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="err">…</span><span class="w"> </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
 <p>In de json wordt allereerst onder het kopje “dijkprofiel” de aanwezige dwarsdoorsnede gedefinieerd volgens onderstaande afbeelding, zie <a href="#figuur-3">Figuur 3</a>:</p>
 <p><a id="figuur-3"></a></p>
 <p><img alt="Figuur 3" src="images/figuur3.png" /></p>
 <p><em>Figuur 3 Definitie dwarsdoorsnede dijkprofiel</em></p>
-<p>Om de evt. benodigde (dam)wandlengtes[^10] te bepalen in constructieve versterkingen is ook de ligging van het pleistoceen en de bovenzijde van de watervoerende laag (<em>[aquifer]</em>) nodig.</p>
-<p>Nb: De parameters <em>[factorzetting]</em> en <em>[dikte_deklaag]</em> worden nog niet gebruikt in de berekening, maar zijn op enkele plaatsen al te vinden in het voorbeeldproject. Met de eerste factor wordt later de extra benodigde volumes berekend die in een ophoging nodig zijn omdat de ondergrond zich nog gaat zetten, de tweede parameter komt in de plaats van de aquifer.</p>
-<p>Naast de instellingen met betrekking tot het dijkprofiel is het in deze invoerbestanden mogelijk om rekeninstellingen per dijksectie op te geven waarmee specifiek voor deze dijksectie afgeweken wordt van de default project instellingen zoals gedefinieerd in het algemene project-json voor de grondmaatregel en de diverse constructieve maatregelen. Wanneer deze rekeninstellingen niet worden opgegeven wordt dus uitgegaan van de default. Zo kan bijvoorbeeld opgegeven worden om op deze dijksectie nooit voor een stabiliteitswand te kiezen (“actief”: false), of te rekenen met andere laagdiktes of andere specifieke instellingen. </p>
-<p>Let op: instellingen m.b.t. de toe te passen omgevingsdatabases kunnen (nog?) niet per dijksectie gevarieerd worden!</p>
-<p>[^10]: De gebruikte rekenroutines bij het bepalen van de wandlengtes gaan in 2026 op de schop.</p>
+<p>Om de evt. benodigde (dam)wandlengtes te bepalen in constructieve versterkingen is ook de dikte van de deklaag <em>[dikte_deklaag]</em> nodig.</p>
+<p>Naast de instellingen met betrekking tot het dijkprofiel is het in deze invoerbestanden mogelijk om rekeninstellingen per dijksectie op te geven waarmee specifiek voor deze dijksectie afgeweken wordt van de default project instellingen zoals gedefinieerd in het algemene project-json voor de grondmaatregel (zoals in bovenstaand blok als voorbeeld voor de <em>[grondaankoop_bebouwd]</em> en de <em>[factorzetting]</em> die ook in de algemene project-json zijn gedefinieerd) en de diverse constructieve maatregelen. </p>
+<p>Wanneer deze rekeninstellingen niet worden opgegeven wordt dus uitgegaan van de default. Zo kan bijvoorbeeld opgegeven worden om op deze dijksectie nooit voor een stabiliteitswand te kiezen (“actief”: false), of te rekenen met andere laagdiktes of andere specifieke instellingen. </p>
+<p>Let op: instellingen m.b.t. de toe te passen omgeving(databases) en infrastructuur kunnen niet per dijksectie gevarieerd worden!</p>
               
             </div>
           </div><footer>
